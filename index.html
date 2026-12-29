@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>conorrobbins.org</title>
-<meta name="claude:search" content="Personal website for Conor Robbins. The opening page types out welcome, backspaces it, then types, with a small typo fixed along the way, the site name in black on eggwhite with a blinking shared-document cursor and name tag, and a contact link that retypes the name as an email address to copy, and a more link that drops down to an about page, projects, articles, photos, book reviews and a stall door that visitors can draw on, with a soft mouse-click sound. Also called a homepage, portfolio or landing page.">
+<meta name="claude:search" content="Personal website for Conor Robbins. The opening page types out welcome, backspaces it, then types, with a small typo fixed along the way, the site name in black on eggwhite with a blinking shared-document cursor and name tag, and a contact link that retypes the name as an email address to copy, and a more link that drops down to an about page, projects, articles, photos and book reviews, with a soft mouse-click sound. Also called a homepage, portfolio or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--bg:#f3eedf;--ink:#111;--soft:#5c584d;--caret:#1967d2}
@@ -29,7 +29,6 @@ a:hover,button:hover{text-decoration-thickness:2px}
 </style>
 <link rel="preload" href="conor-hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="stall.css">
 <script src="site.js"></script>
 </head>
 <body>
@@ -77,7 +76,6 @@ a:hover,button:hover{text-decoration-thickness:2px}
       <li><a href="#articles">articles</a></li>
       <li><a href="#photos">photos</a></li>
       <li><a href="#book-reviews">book reviews</a></li>
-      <li><a href="#stall">stall door</a></li>
     </ul>
   </div>
 </main>
@@ -106,7 +104,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
   const heading = home.querySelector('h1'), line = $('now'), caret = ink.querySelector('.caret'), tag = caret.querySelector('.tag');
   const word = $('contact'), dot = word.previousElementSibling, pen = $('pen');
   const title = typed.textContent, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const onInnerPage = /^#(photos|book-reviews|projects|articles|stall|about|read-.+)$/.test(location.hash);
+  const onInnerPage = /^#(photos|book-reviews|projects|articles|about|read-.+)$/.test(location.hash);
 
   let job = 0, due = 0, shown = 'title';
   // Wait until a moment on the recording's clock, so small delays never add up
@@ -330,7 +328,6 @@ a:hover,button:hover{text-decoration-thickness:2px}
       <a href="#articles">articles</a>
       <a href="#photos">photos</a>
       <a href="#book-reviews">book reviews</a>
-      <a href="#stall">stall door</a>
     </nav>
   </header>
   <main>
@@ -340,22 +337,6 @@ a:hover,button:hover{text-decoration-thickness:2px}
     <section id="page-projects"><h2>projects</h2><div class="about"></div><div class="items"></div></section>
     <section id="page-articles"><h2>articles</h2><div class="about"></div><div class="items"></div></section>
     <section id="page-about"><h2>about me</h2><div class="about"></div><div class="items"></div></section>
-    <section id="page-stall"><h2>stall door</h2><div class="about"></div>
-      <div class="stall"><div class="door" id="door" role="img" aria-label="A metal bathroom stall door covered in what visitors have drawn and written this week"><svg viewBox="0 0 1000 1300" aria-hidden="true"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4e8e8"/><stop offset=".5" stop-color="#a9b1b3"/><stop offset="1" stop-color="#cfd5d5"/></linearGradient></defs>
-      <g transform="translate(0 130)"><rect x="-6" width="44" height="120" rx="4" fill="url(#steel)" stroke="#0005"/><path d="M0 40H38M0 80H38" stroke="#0004"/><circle cx="24" cy="20" r="6" fill="#8b9396" stroke="#0006"/><path d="M20 20h8" stroke="#0008" stroke-width="1.6"/><circle cx="24" cy="100" r="6" fill="#8b9396" stroke="#0006"/><path d="M21 97l6 6" stroke="#0008" stroke-width="1.6"/></g><g transform="translate(0 1040)"><rect x="-6" width="44" height="120" rx="4" fill="url(#steel)" stroke="#0005"/><path d="M0 40H38M0 80H38" stroke="#0004"/><circle cx="24" cy="20" r="6" fill="#8b9396" stroke="#0006"/><path d="M20 20h8" stroke="#0008" stroke-width="1.6"/><circle cx="24" cy="100" r="6" fill="#8b9396" stroke="#0006"/><path d="M21 97l6 6" stroke="#0008" stroke-width="1.6"/></g>
-      <g transform="translate(880 600)"><rect x="4" y="6" width="122" height="104" rx="9" fill="#0003"/><rect width="126" height="104" rx="8" fill="url(#steel)" stroke="#0006"/><rect x="16" y="16" width="58" height="22" rx="3" fill="#a52a26" stroke="#0006"/><circle cx="84" cy="66" r="22" fill="#c9cfd0" stroke="#0006"/><rect x="42" y="59" width="60" height="14" rx="7" fill="#e9ecec" stroke="#0007"/><circle cx="16" cy="90" r="5" fill="#8b9396" stroke="#0006"/><circle cx="110" cy="16" r="5" fill="#8b9396" stroke="#0006"/></g>
-      <g transform="translate(500 92)"><ellipse cx="5" cy="58" rx="30" ry="14" fill="#0002"/><rect x="-26" y="-34" width="52" height="58" rx="8" fill="url(#steel)" stroke="#0006"/><circle cy="-20" r="5" fill="#8b9396" stroke="#0006"/><path d="M-3 2C-3 44-3 60 18 60S36 48 34 38" fill="none" stroke="#6d7577" stroke-width="15" stroke-linecap="round"/><path d="M-5 2C-5 42-5 57 16 57S33 46 32 38" fill="none" stroke="#dfe4e4" stroke-width="7" stroke-linecap="round"/></g>
-      <g fill="none" stroke="#eef1ea" stroke-width="1.6" opacity=".6"><path d="M610 1130l130-44M622 1142l96-30M180 640q60 30 140 22M770 330l-34 92M250 1190h90"/></g>
-      <g stroke="#3b463f" fill="none" opacity=".28" stroke-linecap="round"><path d="M380 1262q120-26 260 2" stroke-width="9"/><path d="M420 1238q60-16 120-4" stroke-width="5"/></g>
-      <path d="M690 190l92-10 6 58-94 8z" fill="#e9e3cf" opacity=".32"/>
-      <g font-family="'Conor Hand',cursive" font-size="54"><text x="118" y="1010" transform="rotate(-5 118 1010)" fill="#33423a" opacity=".5">conor was here</text><text x="119.6" y="1011.6" transform="rotate(-5 118 1010)" fill="#eef1ea">conor was here</text></g></svg>
-        <canvas id="marks"></canvas><canvas id="live"></canvas></div><div class="floor"></div></div>
-      <div class="kit" id="kit" role="group" aria-label="Things to write with">
-        <button type="button" data-tool="look">look</button><button type="button" data-tool="marker">marker</button><button type="button" data-tool="pen">pen</button>
-        <button type="button" data-tool="key">key</button><button type="button" data-tool="white">white-out</button><button type="button" data-tool="type">type</button>
-        <span class="inks" id="inks"></span><label id="nibbox">size <input type="range" id="nib" min="2" max="26" value="8"></label></div>
-      <p class="wipe">No erasing. The door gets wiped in <span id="left">a few days</span>.</p>
-    </section>
     <section id="page-read" class="reading"></section>
   </main>
 </div>
@@ -407,7 +388,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
   let content = null;
   const show = () => {
     const name = location.hash.slice(1);
-    let page = pages.includes(name) || ['about', 'stall'].includes(name) ? name : '', entry;
+    let page = pages.includes(name) || name === 'about' ? name : '', entry;
     if (name.startsWith('read-')) {
       page = pages.find(p => content?.[p].some(e => 'read-' + e.id === name)) ?? '';
       entry = page && content[page].find(e => 'read-' + e.id === name);
@@ -417,7 +398,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
     $('view-home').hidden = inside;
     $('view-inner').hidden = !inside;
     $('page-read').hidden = !entry;
-    [...pages, 'about', 'stall'].forEach(p => $('page-' + p).hidden = p !== page || !!entry);
+    [...pages, 'about'].forEach(p => $('page-' + p).hidden = p !== page || !!entry);
     document.querySelectorAll('.inner nav a').forEach(a => {
       if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
@@ -464,20 +445,18 @@ a:hover,button:hover{text-decoration-thickness:2px}
     if (e.key === 'ArrowRight') open(at + 1);
   });
 
-  window.CONTENT = SITE.load(); // stall.js waits for this too
-  window.CONTENT.then(c => {
+  SITE.load().then(c => {
     content = c;
     pages.forEach(p => {
       $('page-' + p).querySelector('.about').innerHTML = SITE.sticky(p, c.notes[p], SITE.look(c, p));
       $('page-' + p).querySelector('.items').innerHTML = SITE.list(p, c[p]);
     });
-    for (const p of ['about', 'stall']) $('page-' + p).querySelector('.about').innerHTML = SITE.sticky(p, c.notes[p], SITE.look(c, p));
+    $('page-about').querySelector('.about').innerHTML = SITE.sticky('about', c.notes.about, SITE.look(c, 'about'));
     $('page-about').querySelector('.items').innerHTML = SITE.about(c.about);
     show();
   });
   show();
 }
 </script>
-<script src="stall.js"></script>
 </body>
 </html>

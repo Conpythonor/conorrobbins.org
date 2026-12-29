@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Site editor</title>
-<meta name="claude:search" content="Editor for a personal website. Add, edit, reorder and delete photos, book reviews, projects and articles, attach PDFs, see a live preview, and publish everything with one button, or wipe the stall door. Black on eggwhite. Also called an admin page or CMS.">
+<meta name="claude:search" content="Editor for a personal website. Add, edit, reorder and delete photos, book reviews, projects and articles, attach PDFs, see a live preview, and publish everything with one button. Black on eggwhite. Also called an admin page or CMS.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <style>
@@ -73,7 +73,6 @@ h2,h3{font-weight:400}
 #view h2{margin:0 0 12px;font-size:32px;line-height:1.1;overflow-wrap:anywhere}
 #view img{max-width:100%}
 .hint{color:var(--soft);font-size:15px}
-.doorpane{max-width:60ch;padding:26px max(3vw,16px) 60px}.doorpane h2{margin:0 0 8px;font-size:32px}
 .drop{outline:3px dashed var(--caret);outline-offset:-8px}
 @media(max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -90,12 +89,6 @@ h2,h3{font-weight:400}
     <div><p class="hint" id="viewname">Preview</p><div id="view"></div></div>
   </div>
 </main>
-<section class="doorpane" id="doorpane" hidden>
-  <h2>Stall door</h2>
-  <p>The door wipes itself every Sunday at midnight. Use this to wipe it early.</p>
-  <button type="button" class="main" id="wipe">Wipe the door</button>
-  <p class="hint" id="wiped"></p>
-</section>
 <input type="file" id="files" accept="image/*" multiple hidden aria-label="Choose files">
 
 <style>
@@ -259,7 +252,6 @@ dialog input{background:#fff}.ends{display:flex;flex-wrap:wrap;gap:8px}
           ['Publish mine', () => publish(true)], ['Drop mine and load the newer version', () => take(now)], close);
       }
       const next = copy(state.content);
-      if ((now.content.wiped || '') > (next.wiped || '')) next.wiped = now.content.wiped;
       const taken = new Set();
       let chosen = picked;
       for (const s of SECTIONS) for (const e of next[s]) if (!e.id.startsWith('new-')) taken.add(e.id);
@@ -300,27 +292,6 @@ dialog input{background:#fff}.ends{display:flex;flex-wrap:wrap;gap:8px}
       busy = false; $('work').inert = false; status();
     }
   };
-
-  // ---- Stall door: saves only the time of the wipe, never your unpublished work ----
-  const wipe = async () => {
-    if (busy) return;
-    busy = true; $('wipe').disabled = true;
-    try {
-      status('Wiping the door…');
-      const now = await fromGitHub(), same = now.sha === state.sha || JSON.stringify(now.content) === JSON.stringify(state.base);
-      const wiped = new Date().toISOString(), bytes = new TextEncoder().encode(JSON.stringify({...now.content, wiped}, null, 2) + '\n');
-      const r = await gh('/contents/content.json', {method: 'PUT', body: {message: 'Wipe the stall door [skip netlify]', branch: SITE.branch,
-        content: btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')), ...(now.sha && {sha: now.sha})}});
-      state.content.wiped = state.base.wiped = wiped;
-      if (same) state.sha = r.content.sha;
-      draw(); save();
-      note('Wiped. The door is clean for everyone within about five minutes.', close);
-    } catch (e) { note(e.message + ' The door was not wiped.', close); }
-    finally { busy = false; $('wipe').disabled = false; status(); }
-  };
-  $('wipe').onclick = () => key.token
-    ? note('Wipe everything off the door? There’s no getting it back.', ['Wipe it', wipe], ['Leave it', () => {}])
-    : setup();
 
   // ---- Photos: shrink for the web, which also removes location data ----
   const shrink = async file => {
@@ -411,15 +382,7 @@ dialog input{background:#fff}.ends{display:flex;flex-wrap:wrap;gap:8px}
   };
   const draw = () => {
     $('tabs').innerHTML = SECTIONS.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === section}">${s.replace('-', ' ')} (${state.content[s].length})</button>`).join('')
-      + `<button type="button" data-s="about" aria-pressed="${section === 'about'}">about me</button>`
-      + `<button type="button" data-s="stall" aria-pressed="${section === 'stall'}">stall door</button>`;
-    const door = section === 'stall';
-    $('work').hidden = door; $('doorpane').hidden = !door;
-    if (door) {
-      $('wiped').textContent = state.content.wiped ? 'You last wiped it ' + new Date(state.content.wiped).toLocaleString('en-US', {dateStyle: 'long', timeStyle: 'short'}) + '.' : '';
-      status();
-      return;
-    }
+      + `<button type="button" data-s="about" aria-pressed="${section === 'about'}">about me</button>`;
     $('adds').innerHTML = `<button type="button" id="add">${section === 'photos' ? 'Add photos' : 'New ' + NAMES[section]}</button>${section === 'articles' ? '<button type="button" id="addpdf">Upload PDFs</button>' : ''}`;
     $('adds').hidden = section === 'about';
     $('blurbname').textContent = section === 'about' ? 'Sticky note on the about me page' : `Sticky note on the ${section.replace('-', ' ')} page`;

@@ -76,7 +76,7 @@
   // What each page gets until you pick something else. New pages carry on down the list
   const LOOKS = [['torn', 'sky'], ['grid', 'clay'], ['tilted', 'sage'], ['lifted', 'butter'], ['curled', 'rose'], ['torn', 'lilac'], ['tilted', 'mint'], ['curled', 'sand']];
   const look = (content, s) => {
-    const [style, color] = LOOKS[[...SECTIONS, 'stall', 'about'].indexOf(s) % LOOKS.length], mine = content.looks?.[s] || {};
+    const [style, color] = LOOKS[[...SECTIONS, 'next page', 'about'].indexOf(s) % LOOKS.length], mine = content.looks?.[s] || {};
     const chosen = STYLES[mine.style] ? mine.style : style;
     return {style: chosen, ink: /torn|tilted/.test(chosen) ? 'pencil' : 'pen', color: COLORS[mine.color] ? mine.color : color};
   };
