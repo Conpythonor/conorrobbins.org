@@ -3,12 +3,9 @@
     "photos": "recent photos I've taken, newest first",
     "book-reviews": "Of the books I've read; those that I am comfortable giving opinions on.",
     "projects": "Things I may or may not still be working on.",
-    "articles": "Articles which I believe are thought provoking."
+    "articles": "Articles which I believe are thought provoking.",
+    "stall": "Grab a marker. Say whatever you want. It all gets wiped Sunday night."
   },
-  "photos": [],
-  "book-reviews": [],
-  "projects": [],
-  "articles": [],
   "looks": {
     "photos": {
       "style": "torn",
@@ -28,6 +25,25 @@
     }
   },
   "about": {
-    "body": "I'm a fourth year engineering student at Oklahoma State University and a follower of Christ.\n\nI enjoy reading. If I had a favorite vacation spot it'd be the mountains. I like snowboarding, rock climbing, Muay Thai, wrestling, old music and good films."
-  }
+    "body": "I'm a fourth year engineering student at Oklahoma State University and a follower of Christ.\n\nI enjoy reading. If I had a favorite vacation spot it'd be the mountains. I like snowboarding, rock climbing, muay thai, wrestling, old music and good films."
+  },
+  "photos": [],
+  "book-reviews": [],
+  "projects": [],
+  "articles": [
+    {
+      "id": "a-short-stay-in-hell-steven-l-peck",
+      "title": "A Short Stay in Hell - Steven L. Peck",
+      "date": "2026-12-29",
+      "body": "",
+      "files": [
+        {
+          "path": "files/a-short-stay-in-hell-steven-l-peck-bibis-ir-my96stiaq17.pdf",
+          "name": "A Short Stay in Hell (Steven L. Peck)_bibis.ir.pdf",
+          "size": 880801
+        }
+      ],
+      "image": "photos/shortstay-my976wzyd43.jpg"
+    }
+  ]
 }
