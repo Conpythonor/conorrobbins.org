@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site editor</title>
+<meta name="claude:search" content="Editor for a personal website. Add, edit, reorder and delete photos, book reviews, projects and articles, attach PDFs, see a live preview, and publish everything with one button, or wipe the stall door. Black on eggwhite. Also called an admin page or CMS.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--bg:#f3eedf;--ink:#111;--soft:#5c584d;--caret:#1967d2;--paper:#fffdf6;--line:#11111133}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;cursor:pointer}
+button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--caret);border-color:var(--caret);color:#fff}
+button.main:hover:not(:disabled){background:#0f4ea6;color:#fff}
+button.plain{padding:0 8px;border:0;text-decoration:underline;text-underline-offset:.2em}
+input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--ink);border-radius:0;background:var(--paper)}
+textarea{min-height:300px;line-height:1.55;resize:vertical}
+label{display:block;margin-bottom:14px}label span{display:block;margin-bottom:4px;font-size:15px}
+:focus-visible{outline:2px solid var(--caret);outline-offset:2px}
+[hidden]{display:none!important}
+h2,h3{font-weight:400}
+</style>
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js"></script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px max(3vw,16px);background:var(--bg);border-bottom:1px solid var(--ink)}
+.top h1{margin:0;font-size:20px;font-weight:400}
+.top p{flex:1 1 180px;margin:0;font-size:15px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:0 6px;padding:10px max(3vw,16px) 0}
+.tabs button{border:0;padding:0 12px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px max(3vw,16px) 0;padding:10px 14px;background:var(--paper);border:1px solid var(--ink)}
+.note p{flex:1 1 260px;margin:0}
+</style>
+<header class="top">
+  <h1>Site editor</h1>
+  <p id="status" role="status">Loading your site…</p>
+  <button id="connect" type="button" class="plain">Connect</button>
+  <button id="discard" type="button" class="plain" disabled>Discard changes</button>
+  <button id="publish" type="button" class="main" disabled>Publish</button>
+</header>
+<div class="note" id="note" role="alert" hidden><p></p><span></span></div>
+<nav class="tabs" id="tabs" aria-label="Pages"></nav>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;padding:16px max(3vw,16px) 60px}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.swatches button{width:44px;padding:0;border-color:var(--line)}
+.swatches button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+#blurb{min-height:110px;resize:vertical}
+.adds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rows{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.rows li{display:flex;align-items:center;border-top:1px solid var(--line)}
+.rows li.on{background:var(--paper)}
+.rows .pick{flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border:0;text-align:left;overflow-wrap:anywhere}
+.rows .pick:hover{background:var(--paper);color:var(--ink)}
+.rows img{flex:none;width:44px;height:44px;object-fit:cover}
+.rows .move{flex:none;width:36px;padding:0;border:0}
+.pane{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.tools button{padding:0 11px}
+.pdfs{margin-bottom:14px}.pdfs>span{display:block;margin-bottom:4px;font-size:15px}.pdfs div{display:flex;align-items:center;gap:8px;margin-bottom:8px}.pdfs div input{flex:1}.pdfs .hint{white-space:nowrap}
+.pic1{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}.pic1 img{max-width:160px;max-height:120px}
+#view{padding:20px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+#view h2{margin:0 0 12px;font-size:32px;line-height:1.1;overflow-wrap:anywhere}
+#view img{max-width:100%}
+.hint{color:var(--soft);font-size:15px}
+.doorpane{max-width:60ch;padding:26px max(3vw,16px) 60px}.doorpane h2{margin:0 0 8px;font-size:32px}
+.drop{outline:3px dashed var(--caret);outline-offset:-8px}
+@media(max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="work" id="work">
+  <div>
+    <label><span id="blurbname"></span><textarea id="blurb" maxlength="400"></textarea></label>
+    <label><span>Note style</span><select id="style"></select></label>
+    <div class="swatches" id="colors" role="group" aria-label="Note color"></div>
+    <div class="adds" id="adds"></div>
+    <ul class="rows" id="rows"></ul>
+  </div>
+  <div class="pane">
+    <form id="form"></form>
+    <div><p class="hint" id="viewname">Preview</p><div id="view"></div></div>
+  </div>
+</main>
+<section class="doorpane" id="doorpane" hidden>
+  <h2>Stall door</h2>
+  <p>The door wipes itself every Sunday at midnight. Use this to wipe it early.</p>
+  <button type="button" class="main" id="wipe">Wipe the door</button>
+  <p class="hint" id="wiped"></p>
+</section>
+<input type="file" id="files" accept="image/*" multiple hidden aria-label="Choose files">
+
+<style>
+dialog{width:min(560px,calc(100% - 32px));padding:24px;border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
+dialog h2{margin:0 0 10px;font-size:26px}dialog ol{padding-left:22px}dialog li{margin-bottom:8px}
+dialog input{background:#fff}.ends{display:flex;flex-wrap:wrap;gap:8px}
+#setuperror{color:#a3140b}
+</style>
+<dialog id="setup" aria-labelledby="setuptitle">
+  <form id="setupform">
+    <h2 id="setuptitle">Connect to GitHub</h2>
+    <p>The editor needs a key that lets it save to your site and nothing else.</p>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=Site+editor&amp;description=Publishes+conorrobbins.org&amp;contents=write&amp;expires_in=365" target="_blank" rel="noopener">Open GitHub's key page</a>. The permission is already filled in.</li>
+      <li>Under Repository access, choose <b>Only select repositories</b> and pick your site.</li>
+      <li>Generate the token, copy it, and paste it here.</li>
+    </ol>
+    <label id="ownerbox"><span>GitHub username</span><input id="owner" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <label><span>Key</span><input id="token" type="password" autocomplete="off" required></label>
+    <p class="hint">The key is kept only in this browser. Connect only on your own devices, and never paste the key into a chat.</p>
+    <p id="setuperror" role="alert"></p>
+    <div class="ends"><button class="main" id="setupgo">Connect</button><button type="button" id="setupclose">Close</button><button type="button" class="plain" id="forget" hidden>Remove key from this browser</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+  const $ = id => document.getElementById(id), {SECTIONS, esc} = SITE;
+  const copy = o => JSON.parse(JSON.stringify(o));
+  const NAMES = {photos: 'photo', 'book-reviews': 'book review', projects: 'project', articles: 'article', about: 'about page'};
+  const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
+
+  // Work in progress is saved in this browser (IndexedDB) until it is published
+  let db = null;
+  const store = (mode, act) => new Promise((ok, no) => {
+    const q = act(db.transaction('kv', mode).objectStore('kv'));
+    q.onsuccess = () => ok(q.result);
+    q.onerror = () => no(q.error);
+  });
+  const openDb = () => new Promise(ok => {
+    try {
+      const q = indexedDB.open('site-editor', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('kv');
+      q.onsuccess = () => ok(q.result);
+      q.onerror = q.onblocked = () => ok(null);
+    } catch { ok(null); }
+  });
+
+  let key = {};
+  try { key = JSON.parse(localStorage.getItem('site-editor-key')) || {}; } catch {}
+
+  // content: what you see. base: what is live. images: new photos and PDFs not yet uploaded
+  let state = {content: SITE.blank(), base: SITE.blank(), sha: null, images: {}};
+  let section = 'photos', picked = null, busy = false, undo = null;
+  const urls = {};
+  const find = path => state.images[path] ? (urls[path] ??= URL.createObjectURL(state.images[path])) : SITE.src(path);
+  const items = () => SECTIONS.includes(section) ? state.content[section] : [];
+  const current = () => section === 'about' ? state.content.about : items().find(e => e.id === picked);
+  const dirty = () => JSON.stringify(state.content) !== JSON.stringify(state.base);
+
+  let timer, saveFailed = false;
+  const save = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      try {
+        if (!db) throw 0;
+        await store('readwrite', s => dirty() ? s.put(state, 'draft') : s.delete('draft'));
+        saveFailed = false;
+      } catch { saveFailed = true; }
+      status();
+    }, 300);
+    status();
+  };
+  addEventListener('beforeunload', e => { if (busy || (saveFailed && dirty())) e.preventDefault(); });
+
+  const status = message => {
+    $('status').textContent = message ?? (
+      dirty() ? (saveFailed ? 'Unpublished changes. This browser can’t save drafts, so publish before you leave' : 'Unpublished changes, saved in this browser')
+      : key.token ? 'Everything is published' : 'Not connected to GitHub yet');
+    $('publish').disabled = $('discard').disabled = busy || !dirty();
+    $('connect').textContent = key.token ? 'Connection' : 'Connect';
+  };
+  const note = (message, ...buttons) => {
+    $('note').hidden = !message;
+    $('note').querySelector('p').textContent = message || '';
+    $('note').querySelector('span').replaceChildren(...buttons.map(([name, act]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = name;
+      b.onclick = () => { note(''); act(); };
+      return b;
+    }));
+  };
+  const close = ['Close', () => {}];
+
+  // ---- GitHub ----
+  const gh = async (path, options = {}) => {
+    let r;
+    try {
+      r = await fetch(`https://api.github.com/repos/${key.owner}/${SITE.repo}${path}`, {
+        cache: 'no-store', ...options, body: options.body && JSON.stringify(options.body),
+        headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + key.token}
+      });
+    } catch { throw new Error('Could not reach GitHub. Check your internet connection and try again.'); }
+    if (r.ok) return r.json();
+    const e = new Error({
+      401: 'GitHub didn’t accept the key. It may have expired. Open Connection to add a new one.',
+      403: 'The key can’t write to your site. It needs Contents: Read and write.',
+      404: `The key can’t see ${key.owner}/${SITE.repo}. Check the username and the repository you picked.`,
+      422: 'Your site changed on GitHub while publishing. Try again.', 409: 'Your site changed on GitHub while publishing. Try again.'
+    }[r.status] || `GitHub had a problem (${r.status}). Try again in a minute.`);
+    e.status = r.status;
+    throw e;
+  };
+  const base64 = blob => new Promise((ok, no) => {
+    const f = new FileReader();
+    f.onload = () => ok(f.result.split(',')[1]);
+    f.onerror = () => no(new Error('A photo or PDF could not be read. Remove it and add it again.'));
+    f.readAsDataURL(blob);
+  });
+  const fromGitHub = async () => {
+    try {
+      const f = await gh(`/contents/content.json?ref=${SITE.branch}`);
+      const bytes = Uint8Array.from(atob(f.content.replace(/\s/g, '')), c => c.charCodeAt(0));
+      return {content: {...SITE.blank(), ...JSON.parse(new TextDecoder().decode(bytes))}, sha: f.sha};
+    } catch (e) {
+      if (e.status !== 404) throw e;
+      await gh(''); // the repository itself must be there
+      return {content: SITE.blank(), sha: null};
+    }
+  };
+  const live = async () => key.token ? fromGitHub() : {content: await SITE.load(), sha: null};
+  const take = remote => {
+    state = {content: copy(remote.content), base: copy(remote.content), sha: remote.sha, images: {}};
+    picked = null; draw(); save();
+  };
+
+  const used = content => new Set(JSON.stringify(content).match(/(?:photos|files)\/[\w.-]+/g) || []);
+  const slug = (title, taken) => {
+    const s = title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'entry';
+    let id = s, n = 2;
+    while (taken.has(id)) id = `${s}-${n++}`;
+    taken.add(id);
+    return id;
+  };
+
+  const publish = async overwrite => {
+    if (busy) return;
+    if (!key.token) return setup();
+    for (const s of SECTIONS) for (const e of state.content[s]) {
+      if (s === 'photos' ? !e.image : !e.title?.trim()) {
+        section = s; picked = e.id; draw();
+        return note(s === 'photos' ? 'This photo has no picture. Add one or delete it, then publish.' : `This ${NAMES[s]} needs a title before you can publish.`, close);
+      }
+    }
+    busy = true; $('work').inert = true; note('');
+    try {
+      status('Checking your site…');
+      const now = await fromGitHub();
+      if (now.sha !== state.sha && !overwrite && JSON.stringify(now.content) !== JSON.stringify(state.base)) {
+        return note('Your site was changed somewhere else since you started editing. Publishing now replaces those changes with yours.',
+          ['Publish mine', () => publish(true)], ['Drop mine and load the newer version', () => take(now)], close);
+      }
+      const next = copy(state.content);
+      if ((now.content.wiped || '') > (next.wiped || '')) next.wiped = now.content.wiped;
+      const taken = new Set();
+      let chosen = picked;
+      for (const s of SECTIONS) for (const e of next[s]) if (!e.id.startsWith('new-')) taken.add(e.id);
+      for (const s of SECTIONS) for (const e of next[s]) if (e.id.startsWith('new-')) {
+        const id = slug(e.title || e.caption || 'photo', taken);
+        if (e.id === chosen) chosen = id;
+        e.id = id;
+      }
+      const head = await gh(`/git/ref/heads/${SITE.branch}`), parent = head.object.sha;
+      const tree = [], wanted = used(next), uploads = [...wanted].filter(p => state.images[p]);
+      for (const [i, path] of uploads.entries()) {
+        status(`Uploading file ${i + 1} of ${uploads.length}…`);
+        const blob = await gh('/git/blobs', {method: 'POST', body: {content: await base64(state.images[path]), encoding: 'base64'}});
+        tree.push({path, mode: '100644', type: 'blob', sha: blob.sha});
+      }
+      status('Publishing…');
+      // Remove photos and PDFs that nothing uses any more
+      const gone = [...used(now.content)].filter(p => !wanted.has(p));
+      if (gone.length) {
+        const all = await gh(`/git/trees/${parent}?recursive=1`), there = new Set(all.tree.map(f => f.path));
+        for (const path of gone) if (there.has(path)) tree.push({path, mode: '100644', type: 'blob', sha: null});
+      }
+      const file = await gh('/git/blobs', {method: 'POST', body: {content: JSON.stringify(next, null, 2) + '\n', encoding: 'utf-8'}});
+      tree.push({path: 'content.json', mode: '100644', type: 'blob', sha: file.sha});
+      const commit = await gh(`/git/commits/${parent}`);
+      const newTree = await gh('/git/trees', {method: 'POST', body: {base_tree: commit.tree.sha, tree}});
+      // [skip netlify]: the site reads content from GitHub, so no paid deploy is needed
+      const made = await gh('/git/commits', {method: 'POST', body: {message: 'Update site content [skip netlify]', tree: newTree.sha, parents: [parent]}});
+      await gh(`/git/refs/heads/${SITE.branch}`, {method: 'PATCH', body: {sha: made.sha}});
+      // New photos keep showing from this browser until GitHub serves them
+      state = {content: next, base: copy(next), sha: file.sha, images: state.images};
+      picked = chosen; undo = null;
+      draw(); save();
+      note('Published. Your site shows it within about five minutes.', close);
+    } catch (e) {
+      note(`${e.message} Nothing was lost: your changes are still here.`, close);
+    } finally {
+      busy = false; $('work').inert = false; status();
+    }
+  };
+
+  // ---- Stall door: saves only the time of the wipe, never your unpublished work ----
+  const wipe = async () => {
+    if (busy) return;
+    busy = true; $('wipe').disabled = true;
+    try {
+      status('Wiping the door…');
+      const now = await fromGitHub(), same = now.sha === state.sha || JSON.stringify(now.content) === JSON.stringify(state.base);
+      const wiped = new Date().toISOString(), bytes = new TextEncoder().encode(JSON.stringify({...now.content, wiped}, null, 2) + '\n');
+      const r = await gh('/contents/content.json', {method: 'PUT', body: {message: 'Wipe the stall door [skip netlify]', branch: SITE.branch,
+        content: btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')), ...(now.sha && {sha: now.sha})}});
+      state.content.wiped = state.base.wiped = wiped;
+      if (same) state.sha = r.content.sha;
+      draw(); save();
+      note('Wiped. The door is clean for everyone within about five minutes.', close);
+    } catch (e) { note(e.message + ' The door was not wiped.', close); }
+    finally { busy = false; $('wipe').disabled = false; status(); }
+  };
+  $('wipe').onclick = () => key.token
+    ? note('Wipe everything off the door? There’s no getting it back.', ['Wipe it', wipe], ['Leave it', () => {}])
+    : setup();
+
+  // ---- Photos: shrink for the web, which also removes location data ----
+  const shrink = async file => {
+    let bitmap;
+    try { bitmap = await createImageBitmap(file, {imageOrientation: 'from-image'}); }
+    catch { throw new Error(`${file.name} can’t be opened here. Save it as a JPEG or PNG and try again.`); }
+    const k = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height)), c = document.createElement('canvas');
+    c.width = Math.round(bitmap.width * k); c.height = Math.round(bitmap.height * k);
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(bitmap, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .86));
+    const name = file.name.replace(/\.[^.]*$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'photo';
+    const path = `photos/${name}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.jpg`;
+    state.images[path] = blob;
+    return path;
+  };
+  // ---- PDFs ----
+  const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+  const LIMIT = 25e6;
+  const pdf = async file => {
+    if (new TextDecoder('latin1').decode(await file.slice(0, 1024).arrayBuffer()).indexOf('%PDF-') < 0) throw new Error(`${file.name} isn’t a PDF.`);
+    if (file.size > LIMIT) throw new Error(`${file.name} is ${SITE.size(file.size)}. The limit is 25 MB, so make it smaller and try again.`);
+    const name = file.name.replace(/\.pdf$/i, '');
+    const safe = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'article';
+    const path = `files/${safe}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.pdf`;
+    state.images[path] = file.slice(0, file.size, 'application/pdf');
+    return {path, name: name + '.pdf', size: file.size};
+  };
+  const attach = (e, f) => { (e.files ??= []).push(f); };
+  const addPdf = f => {
+    const e = {id: newId(), title: f.name.replace(/\.pdf$/, '').replace(/[_-]+/g, ' ').trim(), date: today(), body: '', files: [f]};
+    state.content.articles.unshift(e); picked = e.id;
+  };
+
+  let onFiles = null, read = shrink;
+  const choose = (multiple, then, kind = shrink) => { onFiles = then; read = kind; $('files').accept = kind === pdf ? '.pdf,application/pdf' : 'image/*'; $('files').multiple = multiple; $('files').value = ''; $('files').click(); };
+  const takeFiles = async (files, then, kind) => {
+    const problems = [];
+    for (const f of files) try { then(await kind(f)); } catch (e) { problems.push(e.message); }
+    draw(); save();
+    if (problems.length) note(problems.join(' '), close);
+  };
+  $('files').onchange = e => takeFiles([...e.target.files], onFiles, read);
+  const newId = () => 'new-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const addPhoto = path => { const e = {id: newId(), image: path, caption: '', date: today()}; state.content.photos.unshift(e); picked = e.id; };
+
+  // ---- Screen ----
+  const FIELDS = {
+    photos: [['caption', 'Caption'], ['date', 'Date', 'date']],
+    'book-reviews': [['title', 'Book title'], ['author', 'Author'], ['rating', 'Rating'], ['date', 'Date', 'date'], ['image', 'Picture (optional)'], ['body', 'Your review']],
+    projects: [['title', 'Project name'], ['link', 'Link (optional)', 'url'], ['date', 'Date', 'date'], ['image', 'Picture (optional)'], ['body', 'About it']],
+    about: [['image', 'Picture of you (optional)'], ['body', 'About you']],
+    articles: [['title', 'Title'], ['date', 'Date', 'date'], ['files', 'PDFs for visitors to download (optional)'], ['image', 'Picture at the top (optional)'], ['body', 'Article (optional if you add a PDF)']]
+  };
+  const field = ([name, label, type], e) => {
+    const v = esc(e[name] ?? '');
+    if (name === 'image') return `<span>${label}</span><div class="pic1">${e.image ? `<img src="${esc(find(e.image))}" alt="">` : ''}
+      <button type="button" data-do="image">${e.image ? 'Change picture' : 'Add picture'}</button>${e.image ? '<button type="button" class="plain" data-do="noimage">Remove</button>' : ''}</div>`;
+    if (name === 'files') return `<div class="pdfs"><span>${label}</span>${(e.files || []).map((f, i) =>
+      `<div><input value="${esc(f.name.replace(/\.pdf$/i, ''))}" data-file="${i}" id="f-file-${i}" aria-label="Name visitors see"><span class="hint">.pdf, ${SITE.size(f.size)}</span><button type="button" class="plain" data-nofile="${i}" aria-label="Remove ${esc(f.name)}">Remove</button></div>`).join('')}
+      <button type="button" data-do="pdf">Add PDF</button></div>`;
+    if (name === 'rating') return `<label><span>${label}</span><select id="f-rating" name="rating">${['', 1, 2, 3, 4, 5].map(n =>
+      `<option value="${n}"${String(e.rating ?? '') === String(n) ? ' selected' : ''}>${n ? n + ' out of 5' : 'No rating'}</option>`).join('')}</select></label>`;
+    if (name === 'body') return `<div class="tools"><button type="button" data-wrap="**" aria-label="Bold"><b>B</b></button><button type="button" data-wrap="*" aria-label="Italic"><i>I</i></button>
+      <button type="button" data-line="# ">Heading</button><button type="button" data-line="- ">List</button><button type="button" data-do="link">Link</button><button type="button" data-do="inimage">Picture</button></div>
+      <label><span>${label}</span><textarea id="f-body" name="body">${v}</textarea></label><p class="hint">Leave a blank line between paragraphs.</p>`;
+    return `<label><span>${label}</span><input id="f-${name}" name="${name}" type="${type || 'text'}" value="${v}"${type === 'url' ? ' placeholder="https://"' : ''}></label>`;
+  };
+  const preview = () => {
+    const e = current();
+    if (section === 'about') {
+      $('viewname').textContent = 'Preview of your about me page';
+      $('view').innerHTML = '<h2>about me</h2>' + SITE.sticky(section, state.content.notes.about, SITE.look(state.content, section)) + SITE.about(e, find);
+      return;
+    }
+    $('viewname').textContent = e ? 'Preview' : `Preview of your ${section.replace('-', ' ')} page`;
+    $('view').innerHTML = !e ? `<h2>${section.replace('-', ' ')}</h2>` + SITE.sticky(section, state.content.notes[section], SITE.look(state.content, section)) + SITE.list(section, items(), find)
+      : section === 'photos' ? `${e.image ? `<img src="${esc(find(e.image))}" alt="">` : ''}<p>${esc(e.caption)}</p>`
+      : section === 'projects' ? SITE.list(section, [e], find)
+      : `<div class="reading">${SITE.read(section, e, find)}</div>`;
+  };
+  const rows = () => {
+    $('rows').innerHTML = items().map((e, i) => `<li class="${e.id === picked ? 'on' : ''}">
+      <button type="button" class="pick" data-id="${esc(e.id)}">${e.image ? `<img src="${esc(find(e.image))}" alt="">` : ''}<span>${esc(e.title || e.caption || (section === 'photos' ? 'No caption' : 'Untitled'))}</span></button>
+      <button type="button" class="move" data-move="${i}" data-by="-1" aria-label="Move up"${i ? '' : ' disabled'}>↑</button>
+      <button type="button" class="move" data-move="${i}" data-by="1" aria-label="Move down"${i < items().length - 1 ? '' : ' disabled'}>↓</button></li>`).join('');
+  };
+  const draw = () => {
+    $('tabs').innerHTML = SECTIONS.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === section}">${s.replace('-', ' ')} (${state.content[s].length})</button>`).join('')
+      + `<button type="button" data-s="about" aria-pressed="${section === 'about'}">about me</button>`
+      + `<button type="button" data-s="stall" aria-pressed="${section === 'stall'}">stall door</button>`;
+    const door = section === 'stall';
+    $('work').hidden = door; $('doorpane').hidden = !door;
+    if (door) {
+      $('wiped').textContent = state.content.wiped ? 'You last wiped it ' + new Date(state.content.wiped).toLocaleString('en-US', {dateStyle: 'long', timeStyle: 'short'}) + '.' : '';
+      status();
+      return;
+    }
+    $('adds').innerHTML = `<button type="button" id="add">${section === 'photos' ? 'Add photos' : 'New ' + NAMES[section]}</button>${section === 'articles' ? '<button type="button" id="addpdf">Upload PDFs</button>' : ''}`;
+    $('adds').hidden = section === 'about';
+    $('blurbname').textContent = section === 'about' ? 'Sticky note on the about me page' : `Sticky note on the ${section.replace('-', ' ')} page`;
+    $('blurb').value = state.content.notes[section] || '';
+    const look = SITE.look(state.content, section);
+    $('style').innerHTML = Object.entries(SITE.STYLES).map(([k, name]) => `<option value="${k}"${k === look.style ? ' selected' : ''}>${name}</option>`).join('');
+    $('colors').innerHTML = Object.entries(SITE.COLORS).map(([k, [c]]) => `<button type="button" data-color="${k}" title="${k}" aria-label="${k}" aria-pressed="${k === look.color}" style="background:${c}"></button>`).join('');
+    rows();
+    const e = current(), small = ['author', 'rating', 'date'];
+    $('form').innerHTML = e
+      ? FIELDS[section].filter(f => !small.includes(f[0]) && ['title', 'caption', 'link'].includes(f[0])).map(f => field(f, e)).join('')
+        + `<div class="two">${FIELDS[section].filter(f => small.includes(f[0])).map(f => field(f, e)).join('')}</div>`
+        + FIELDS[section].filter(f => ['files', 'image', 'body'].includes(f[0])).map(f => field(f, e)).join('')
+        + (section === 'about' ? '' : `<button type="button" data-do="delete">Delete this ${NAMES[section]}</button>`)
+      : `<p class="hint">${items().length ? 'Pick something from the list to edit it.' : section === 'photos' ? 'Add photos with the button, or drag them onto this page.' : section === 'articles' ? 'Write an article, or upload a PDF to start one from it.' : `Write your first ${NAMES[section]} with the button.`}</p>`;
+    preview(); status();
+  };
+
+  // Writing the note shows the whole page in the preview
+  $('blurb').onfocus = () => { if (picked) { picked = null; draw(); } };
+  $('blurb').oninput = e => {
+    if (e.target.value.trim()) state.content.notes[section] = e.target.value;
+    else delete state.content.notes[section];
+    preview(); save();
+  };
+  const restyle = change => {
+    state.content.looks[section] = {style: SITE.look(state.content, section).style, color: SITE.look(state.content, section).color, ...change};
+    picked = null; draw(); save();
+  };
+  $('style').onchange = e => restyle({style: e.target.value});
+  $('colors').onclick = e => {
+    const color = e.target.dataset.color;
+    if (color) { restyle({color}); $('colors').querySelector(`[data-color=${color}]`).focus(); }
+  };
+  $('tabs').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { section = b.dataset.s; picked = null; draw(); } };
+  $('adds').onclick = e => {
+    if (e.target.id === 'addpdf') return choose(true, addPdf, pdf);
+    if (e.target.id !== 'add') return;
+    if (section === 'photos') return choose(true, addPhoto);
+    const n = {id: newId(), title: '', date: today(), body: ''};
+    items().unshift(n); picked = n.id; draw(); save(); $('f-title').focus();
+  };
+  $('rows').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.id) { picked = b.dataset.id; draw(); if (innerWidth <= 820) $('form').scrollIntoView(); return; }
+    const i = +b.dataset.move, by = +b.dataset.by, a = items();
+    [a[i], a[i + by]] = [a[i + by], a[i]];
+    draw(); save();
+    $('rows').querySelector(`[data-move="${i + by}"][data-by="${by}"]:not(:disabled)`)?.focus();
+  };
+  $('form').onsubmit = e => e.preventDefault();
+  $('form').oninput = e => {
+    const n = e.target.name, x = current(), i = e.target.dataset.file;
+    if (i && x) {
+      x.files[i].name = (e.target.value.trim().replace(/[\\/:*?"<>|]/g, '') || 'article') + '.pdf';
+      preview(); save();
+      return;
+    }
+    if (!n || !x) return;
+    x[n] = n === 'rating' ? (+e.target.value || '') : e.target.value;
+    rows(); preview(); save();
+  };
+  const insert = (before, after = '', fallback = '') => {
+    const t = $('f-body'), [a, b] = [t.selectionStart, t.selectionEnd], mid = t.value.slice(a, b) || fallback;
+    t.focus();
+    t.setRangeText(before + mid + after, a, b, 'end');
+    t.setSelectionRange(a + before.length, a + before.length + mid.length);
+    t.dispatchEvent(new Event('input', {bubbles: true}));
+  };
+  $('form').onclick = e => {
+    const b = e.target.closest('button'), x = current();
+    if (!b || !x) return;
+    if (b.dataset.wrap) insert(b.dataset.wrap, b.dataset.wrap, 'text');
+    if (b.dataset.line) {
+      const t = $('f-body'), at = t.selectionStart, start = t.value.lastIndexOf('\n', at - 1) + 1;
+      t.setSelectionRange(start, start);
+      insert(b.dataset.line);
+      const end = (t.value.indexOf('\n', start) + 1 || t.value.length + 1) - 1;
+      t.setSelectionRange(end, end);
+    }
+    if (b.dataset.nofile) {
+      x.files.splice(+b.dataset.nofile, 1);
+      if (!x.files.length) delete x.files;
+      draw(); save();
+    }
+    const act = b.dataset.do;
+    if (act === 'pdf') choose(true, f => attach(x, f), pdf);
+    if (act === 'link') insert('[', '](https://)', 'link text');
+    if (act === 'image') choose(false, p => { x.image = p; });
+    if (act === 'noimage') { delete x.image; draw(); save(); }
+    if (act === 'inimage') {
+      const at = $('f-body').selectionEnd;
+      choose(false, p => { const v = x.body || ''; x.body = `${v.slice(0, at).trimEnd()}\n\n![](${p})\n\n${v.slice(at).trimStart()}`.trimStart(); });
+    }
+    if (act === 'delete') {
+      const from = section, i = items().indexOf(x);
+      items().splice(i, 1); picked = null; draw(); save();
+      undo = () => { state.content[from].splice(i, 0, x); section = from; picked = x.id; draw(); save(); };
+      note(`Deleted “${x.title || x.caption || 'photo'}”. It stays on your site until you publish.`, ['Undo', () => undo?.()], close);
+    }
+  };
+  addEventListener('dragover', e => { if (e.dataTransfer?.types.includes('Files')) { e.preventDefault(); $('work').classList.add('drop'); } });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) $('work').classList.remove('drop'); });
+  addEventListener('drop', e => {
+    $('work').classList.remove('drop');
+    if (!e.dataTransfer?.files.length) return;
+    e.preventDefault();
+    if (busy) return;
+    const all = [...e.dataTransfer.files], pdfs = all.filter(isPdf), rest = all.filter(f => !isPdf(f));
+    if (pdfs.length) {
+      const x = section === 'articles' && current(); // dropped on an open article: attach there
+      section = 'articles';
+      takeFiles(pdfs, x ? f => attach(x, f) : addPdf, pdf);
+    } else {
+      section = 'photos';
+      takeFiles(rest, addPhoto, shrink);
+    }
+  });
+  $('publish').onclick = () => publish(false);
+  $('discard').onclick = () => note('Throw away every change you haven’t published?', ['Throw away', () => take({content: state.base, sha: state.sha})], ['Keep editing', () => {}]);
+
+  // ---- Connection ----
+  const setup = () => {
+    $('ownerbox').hidden = !!SITE.owner;
+    $('owner').value = SITE.owner || key.owner || '';
+    $('token').value = ''; $('setuperror').textContent = '';
+    $('forget').hidden = !key.token;
+    $('setup').showModal();
+  };
+  $('connect').onclick = setup;
+  $('setupclose').onclick = () => $('setup').close();
+  $('forget').onclick = () => { key = {}; try { localStorage.removeItem('site-editor-key'); } catch {} $('setup').close(); status(); };
+  $('setupform').onsubmit = async e => {
+    e.preventDefault();
+    const old = key;
+    key = {owner: $('owner').value.trim(), token: $('token').value.trim()};
+    $('setupgo').disabled = true; $('setuperror').textContent = '';
+    try {
+      const repo = await gh('');
+      if (repo.permissions && !repo.permissions.push) throw new Error('The key can read your site but not change it. It needs Contents: Read and write.');
+      const remote = await fromGitHub();
+      try { localStorage.setItem('site-editor-key', JSON.stringify(key)); } catch {}
+      if (dirty()) { if (JSON.stringify(remote.content) === JSON.stringify(state.base)) state.sha = remote.sha; }
+      else take(remote);
+      $('setup').close(); save();
+      note('Connected. You can publish from this browser now.', close);
+    } catch (err) { key = old; $('setuperror').textContent = err.message; }
+    $('token').value = ''; $('setupgo').disabled = false;
+  };
+
+  (async () => {
+    draw(); status('Loading your site…');
+    db = await openDb();
+    let draft = null;
+    try { draft = db && await store('readonly', s => s.get('draft')); } catch {}
+    if (draft) { state = draft; state.content.notes ??= {}; state.base.notes ??= {}; state.content.looks ??= {}; state.base.looks ??= {}; state.content.about ??= {}; state.base.about ??= {}; draw(); return; }
+    try { take(await live()); }
+    catch (e) { note(e.message, ['Try again', () => location.reload()], close); state.content = await SITE.load(); state.base = copy(state.content); draw(); }
+  })();
+}
+</script>
+</body>
+</html>

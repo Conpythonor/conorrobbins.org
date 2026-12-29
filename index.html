@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>conorrobbins.org</title>
+<meta name="claude:search" content="Personal website for Conor Robbins. The opening page types out welcome, backspaces it, then types, with a small typo fixed along the way, the site name in black on eggwhite with a blinking shared-document cursor and name tag, and a contact link that retypes the name as an email address to copy, and a more link that drops down to an about page, projects, articles, photos, book reviews and a stall door that visitors can draw on, with a soft mouse-click sound. Also called a homepage, portfolio or landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#f3eedf;--ink:#111;--soft:#5c584d;--caret:#1967d2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+a,button{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover,button:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--caret);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* The blinking line and its name tag */
+.caret{position:relative;display:inline-block;width:.05em;min-width:2px;height:1.1em;margin-left:.05em;vertical-align:-.2em}
+.caret::before{content:"";position:absolute;inset:0;background:var(--caret);animation:blink 1.06s steps(1) infinite}
+.tag{position:absolute;left:0;bottom:100%;padding:3px 7px;background:var(--caret);color:#fff;font:14px/1.3 Arial,Helvetica,sans-serif;letter-spacing:0;white-space:nowrap;border-radius:3px 3px 3px 0}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:760px){.name .tag.tag{transform-origin:100% 100%}.home .tag{left:auto;right:0;border-radius:3px 3px 0 3px}}
+.typing .more{visibility:hidden;opacity:0}
+.solid .caret::before{animation:none}
+/* Three blinks before the typing, then solid until the animation ends */
+.typing .caret::before{animation-iteration-count:3;animation-duration:.727s}
+@media(prefers-reduced-motion:reduce){.caret::before,.copy{animation:none}}
+</style>
+<link rel="preload" href="conor-hand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="stall.css">
+<script src="site.js"></script>
+</head>
+<body>
+
+<style>
+.home{min-height:100%;padding:38vh 16px 260px;text-align:center}
+.home h1{margin:0;font-size:clamp(34px,9vw,76px);font-weight:400;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.more{position:relative;display:inline-block;margin-top:20px}
+.more button{min-height:44px;padding:0 12px;border:0;background:none;font:inherit;font-size:19px;text-decoration-line:underline;cursor:pointer}
+/* "more", the dot and "contact" fade in after the opening */
+.home{--fade:1.125s}
+.more{transition:opacity var(--fade) ease-in-out}
+/* On the second press of contact the cursor comes down here to delete it */
+.moved #now .caret{visibility:hidden}
+#pen{flex:none;font-size:19px;margin-left:2px}
+@media(prefers-reduced-motion:reduce){.home{--fade:0s}}
+/* "more" stays centered; the dot and "contact" hang off its right side */
+.also{position:absolute;left:calc(100% - 12px);top:0;display:flex;align-items:center;height:44px}
+.also i{flex:none;width:5px;height:5px;margin:3px 13px 0;border-radius:50%;background:var(--ink)}
+.also button{padding:0}
+/* The hidden copy of the site name holds the space, so nothing below moves when the line changes */
+.name{position:relative;width:max-content;margin:auto}
+.name .hold{visibility:hidden}.name .line{position:absolute;left:0;top:0;transform-origin:0 78%}
+.name .tag{transform-origin:0 100%}
+.copy{position:absolute;left:0;top:0;width:44px;height:44px;padding:11px;border:0;background:none;color:var(--ink);cursor:pointer;animation:appear .9s ease-out}
+.copy svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.copy:hover svg{fill:#1111111f}
+.copy span{position:absolute;right:38px;top:11px;font-size:15px;white-space:nowrap}
+@keyframes appear{from{opacity:0}}
+.menu{position:absolute;top:100%;left:50%;translate:-50% 0;width:190px;margin:4px 0 0;padding:6px 0;list-style:none;text-align:left;background:#fffdf6;border:1px solid var(--ink)}
+.menu a{display:block;padding:9px 16px;text-decoration:none}
+.menu a:hover,.menu a:focus-visible{background:var(--ink);color:var(--bg)}
+</style>
+<main class="home" id="view-home">
+  <div class="name">
+    <h1 aria-label="conorrobbins.org"><span class="hold" aria-hidden="true">conorrobbins.org<span class="caret"></span></span><span class="line" id="now"><span id="ink"><span id="typed">conorrobbins.org</span><span class="caret"><span class="tag">Conor Robbins</span></span></span></span></h1>
+    <button type="button" class="copy" id="copy" aria-label="Copy email address" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V3.5h12.5V16H16M3.5 8H16v12.5H3.5z"/></svg><span role="status"></span></button>
+  </div>
+  <div class="more">
+    <button id="more" type="button" aria-expanded="false" aria-controls="menu">more</button>
+    <span class="also"><i></i><button id="contact" type="button">contact</button><span class="caret" id="pen" hidden><span class="tag">Conor Robbins</span></span></span>
+    <ul class="menu" id="menu" hidden>
+      <li><a href="#about">about me</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#articles">articles</a></li>
+      <li><a href="#photos">photos</a></li>
+      <li><a href="#book-reviews">book reviews</a></li>
+      <li><a href="#stall">stall door</a></li>
+    </ul>
+  </div>
+</main>
+<script>
+// The typing on the opening page, replayed from a recording of Conor typing.
+// Each entry is [milliseconds since the previous key, key]; '<' is backspace.
+// Letters are laid out in their final places first, so only the cursor moves.
+{
+  // Opening: three blinks (2180 ms), "welcome", backspace it, the site name with its typo.
+  // Plays only on someone's first visit, remembered in their browser. A click or key press skips it.
+  const WELCOME = [[2300,'w'],[67,'e'],[183,'l'],[83,'c'],[200,'o'],[67,'m'],[167,'e'],
+    [1000,'<'],[217,'<'],[200,'<'],[150,'<'],[150,'<'],[200,'<'],[300,'<']];
+  const TITLE = [[633,'c'],[50,'o'],[183,'n'],[50,'o'],[167,'r'],[500,'r'],[67,'o'],[217,'b'],[67,'b'],[58,'i'],[58,'n'],[167,'s'],
+    [417,','],[383,'<'],[117,'.'],[108,'o'],[108,'r'],[150,'g']];
+  // Contact, also from a recording: backspace ".org", step back to after "conor", add the dot,
+  // step forward again and type the rest. '-' and '+' are the left and right arrow keys
+  const TAPS = [217, 200, 150, 150, 200]; // backspacing, from the opening
+  const EMAIL = ['conor.robbins', 'okstate.edu'].join('@');
+  const EDIT = [[250,'<'],[249,'<'],[150,'<'],[367,'<'],
+    [383,'-'],[233,'-'],[100,'-'],[167,'-'],[233,'-'],[300,'-'],[166,'-'],[633,'.'],
+    [500,'+'],[217,'+'],[133,'+'],[250,'+'],[66,'+'],[300,'+'],[333,'+'],
+    [467,'@'],[400,'o'],[116,'k'],[137,'s'],[155,'t'],[45,'a'],[196,'t'],[50,'e'],[650,'.'],[219,'e'],[40,'d'],[100,'u']];
+
+  const $ = id => document.getElementById(id);
+  const home = $('view-home'), typed = $('typed'), ink = $('ink'), copy = $('copy'), name = home.querySelector('.name');
+  const heading = home.querySelector('h1'), line = $('now'), caret = ink.querySelector('.caret'), tag = caret.querySelector('.tag');
+  const word = $('contact'), dot = word.previousElementSibling, pen = $('pen');
+  const title = typed.textContent, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onInnerPage = /^#(photos|book-reviews|projects|articles|stall|about|read-.+)$/.test(location.hash);
+
+  let job = 0, due = 0, shown = 'title';
+  // Wait until a moment on the recording's clock, so small delays never add up
+  const wait = ms => new Promise(r => setTimeout(r, (due += ms) - performance.now()));
+
+  // Put the cursor x pixels from its resting place, keeping the tag on screen
+  let tagLeft = 0;
+  const place = (x, ms) => {
+    caret.style.transition = tag.style.transition = ms ? `transform ${ms}ms ease-out` : 'none';
+    caret.style.transform = `translateX(${x}px)`;
+    tag.style.transform = `translateX(${Math.max(0, 8 - tagLeft - x)}px)`;
+  };
+  // Lay a word out and measure where the cursor sits before each letter
+  const lay = (word, visible = 0) => {
+    typed.replaceChildren(...[...word].map(c => {
+      const l = document.createElement('span');
+      l.textContent = c;
+      l.style.opacity = visible;
+      return l;
+    }));
+    tagLeft = 8;
+    place(0, 0);
+    const letters = [...typed.children], end = letters.at(-1).getBoundingClientRect().right;
+    tagLeft = tag.getBoundingClientRect().left;
+    return {letters, at: caret.getBoundingClientRect().left, stops: [...letters.map(l => l.getBoundingClientRect().left - end), 0]};
+  };
+  const play = async (w, keys, mine, n = 0) => {
+    for (const [gap, key] of keys) {
+      await wait(gap);
+      if (job !== mine) return false;
+      if (key === '<') w.letters[--n].style.opacity = 0;
+      else {
+        w.letters[n].textContent = key;
+        w.letters[n++].style.opacity = 1;
+      }
+      place(w.stops[n], 50);
+    }
+    return true;
+  };
+
+  // The address is the same size as the site name and starts from the same spot. It moves
+  // left only as far as it must to stay on screen, and shrinks only if it still will not fit
+  const fit = ms => {
+    const probe = line.cloneNode(true), words = probe.querySelector('#typed');
+    probe.style.cssText = 'visibility:hidden;transform:none;transition:none';
+    heading.append(probe);
+    words.textContent = EMAIL;
+    const full = probe.firstElementChild.getBoundingClientRect().width, left = name.getBoundingClientRect().left;
+    probe.remove();
+    const wide = innerWidth > 760, edge = wide ? 24 : 14, room = document.documentElement.clientWidth - edge - (wide ? 118 : 16);
+    const k = Math.min(1, room / full), ease = ms ? ` ${ms}ms cubic-bezier(.4,0,.2,1)` : '';
+    line.style.transition = ms ? 'transform' + ease : 'none';
+    const x = Math.min(0, edge + room - full * k - left);
+    line.style.transform = `translateX(${x}px) scale(${k})`;
+    tag.style.scale = 1 / k; // the name tag stays its usual size
+    return k;
+  };
+  // The copy icon sits above the middle of the address
+  const icon = () => {
+    const t = typed.getBoundingClientRect(), n = name.getBoundingClientRect();
+    copy.style.left = (t.left + t.right) / 2 - n.left - 22 + 'px';
+    copy.style.top = caret.getBoundingClientRect().top - n.top - 39 + 'px';
+  };
+  // Leave the finished words in place, with the cursor blinking after them
+  const settle = what => {
+    job++; shown = what;
+    typed.textContent = what === 'title' ? title : EMAIL;
+    heading.setAttribute('aria-label', typed.textContent);
+    for (const el of [caret, tag]) el.style.transition = el.style.transform = '';
+    home.classList.remove('typing', 'solid');
+    if (what === 'title') line.style.transform = line.style.transition = tag.style.scale = '';
+    else fit();
+    copy.hidden = what === 'title';
+    if (what === 'title') {
+      home.classList.remove('moved');
+      pen.hidden = true; pen.getAnimations().forEach(a => a.cancel());
+      word.textContent = 'contact'; word.hidden = dot.hidden = false;
+    } else icon();
+    caret.getAnimations({subtree: true}).forEach(a => { if (a.animationName === 'blink') a.currentTime = 0; });
+  };
+
+  let seen = false;
+  try { seen = localStorage.getItem('welcomed') === 'yes'; } catch {}
+
+  if (!onInnerPage && !still && !seen) {
+    const mine = ++job, skip = () => {
+      removeEventListener('pointerdown', skip);
+      removeEventListener('keydown', skip);
+      try { localStorage.setItem('welcomed', 'yes'); } catch {}
+      if (job === mine) settle('title');
+    };
+    addEventListener('pointerdown', skip);
+    addEventListener('keydown', skip);
+    due = performance.now();
+    home.classList.add('typing');
+    (async () => {
+      const hello = lay('welcome');
+      place(hello.stops[0], 0);
+      if (!await play(hello, WELCOME, mine)) return;
+      const w = lay(title);
+      place(w.stops[0], 0);
+      if (await play(w, TITLE, mine)) { await wait(100); skip(); }
+    })().catch(skip);
+  }
+
+  // Replay a list of keys as real editing, starting from what is in the line now
+  const edit = async (keys, mine, k, before = () => {}) => {
+    const put = c => { const l = document.createElement('span'); l.textContent = c; return l; };
+    typed.replaceChildren(...[...typed.textContent].map(put));
+    let at = typed.children.length;
+    for (const [i, [gap, key]] of keys.entries()) {
+      await wait(gap);
+      if (job !== mine) return false;
+      const was = caret.getBoundingClientRect().left;
+      if (key === '<') typed.children[--at].remove();
+      else if (key === '-') at--;
+      else if (key === '+') at++;
+      else typed.insertBefore(put(key), typed.children[at++] ?? null);
+      // Move the cursor from where it was to where this key leaves it
+      caret.style.transition = tag.style.transition = 'none';
+      caret.style.transform = tag.style.transform = '';
+      const rest = caret.getBoundingClientRect().left, goal = typed.children[at]?.getBoundingClientRect().left ?? rest;
+      const lean = tag.getBoundingClientRect().left - rest, hold = x => `translateX(${Math.max(0, 8 - lean - x)}px)`;
+      caret.style.transform = `translateX(${(was - rest) / k}px)`;
+      tag.style.transform = hold(was);
+      caret.getBoundingClientRect();
+      caret.style.transition = tag.style.transition = 'transform 50ms ease-out';
+      caret.style.transform = `translateX(${(goal - rest) / k}px)`;
+      tag.style.transform = hold(goal);
+      k = await before(keys[i + 1]?.[1]) ?? k;
+      if (job !== mine) return false;
+    }
+    await wait(100);
+    return job === mine;
+  };
+  const start = () => { shown = 'busy'; due = performance.now(); home.classList.add('solid'); return ++job; };
+
+  // First press: the site name becomes the email address
+  const reveal = async () => {
+    if (still) return settle('email');
+    const mine = start();
+    // In the pause before "@", make room for the longer address if the screen needs it
+    const room = async next => { if (next === '@') { await wait(60); due -= 60; if (job === mine) return fit(360); } };
+    if (await edit(EDIT, mine, 1, room)) settle('email');
+  };
+  // Second press: the cursor drops down to "contact", backspaces it and the dot, and rests after "more"
+  const erase = async () => {
+    const from = caret.getBoundingClientRect(), mine = start(), letters = word.textContent.length;
+    home.classList.add('moved'); pen.hidden = false;
+    const step = (from, ms, easing) => {        // glide from an old position to where the cursor is now
+      const to = pen.getBoundingClientRect();
+      if (!still) pen.animate([{transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`, height: from.height + 'px', width: from.width + 'px', marginBottom: to.height - from.height + 'px'},
+        {transform: 'none', height: to.height + 'px', width: to.width + 'px', marginBottom: 0}], {duration: ms, easing});
+    };
+    step(from, 480, 'cubic-bezier(.45,0,.2,1)');
+    due += 480;
+    for (let i = 0; i <= letters; i++) {
+      if (!still) await wait(i === 0 ? 250 : i === letters ? 300 : TAPS[(i - 1) % TAPS.length]);
+      if (job !== mine) return;
+      const was = pen.getBoundingClientRect();
+      if (i < letters) word.textContent = word.textContent.slice(0, -1);
+      else dot.hidden = true;
+      word.hidden = !word.textContent;
+      step(was, 50, 'ease-out');
+    }
+    if (!still) await wait(100);
+    if (job !== mine) return;
+    shown = 'gone';
+    home.classList.remove('solid');
+    pen.getAnimations({subtree: true}).forEach(a => { if (a.animationName === 'blink') a.currentTime = 0; });
+  };
+  // One press shows the address. Once it is finished, the next press deletes "contact"
+  $('contact').addEventListener('click', () => {
+    if (shown === 'title') reveal();
+    else if (shown === 'email') erase();
+  });
+
+  copy.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(EMAIL); ok = true; } catch {
+      const t = document.createElement('textarea');
+      t.value = EMAIL; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      t.remove(); copy.focus();
+    }
+    const said = copy.querySelector('span');
+    said.textContent = ok ? 'copied' : 'couldn’t copy';
+    clearTimeout(copy.timer);
+    copy.timer = setTimeout(() => { said.textContent = ''; }, 1800);
+  });
+  addEventListener('resize', () => { if (['email', 'gone'].includes(shown)) { fit(); icon(); } });
+  // Going to another page puts the site name back
+  addEventListener('hashchange', () => { if (home.hidden && shown !== 'title') settle('title'); });
+}
+</script>
+
+<style>
+.inner{max-width:1080px;margin:auto;padding:28px max(5vw,16px) 64px}
+.inner header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px}
+.inner header a{display:inline-block;padding:9px 0}
+.site{font-size:21px;text-decoration:none}
+.inner nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.inner nav a[aria-current]{text-decoration:none;color:var(--caret)}
+.inner h2{margin:clamp(48px,10vw,110px) 0 16px;font-size:clamp(34px,6vw,52px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
+.inner section p{max-width:62ch}
+.back{display:inline-block;margin-top:40px}
+.reading h2{margin-top:clamp(40px,7vw,80px);max-width:22ch;overflow-wrap:anywhere}
+#big{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:var(--bg);color:var(--ink)}
+#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#big img{width:100%;height:100%;object-fit:contain}
+#big div{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding-top:12px}
+#big p{flex:1 1 200px;margin:0}
+#big button{min-height:44px;padding:0 6px;border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
+</style>
+<div class="inner" id="view-inner" hidden>
+  <header>
+    <a class="site" href="#home">conorrobbins.org<span class="caret"></span></a>
+    <nav aria-label="Pages">
+      <a href="#about">about me</a>
+      <a href="#projects">projects</a>
+      <a href="#articles">articles</a>
+      <a href="#photos">photos</a>
+      <a href="#book-reviews">book reviews</a>
+      <a href="#stall">stall door</a>
+    </nav>
+  </header>
+  <main>
+    <!-- Filled from content.json. Edit it at /admin. -->
+    <section id="page-photos"><h2>photos</h2><div class="about"></div><div class="items"></div></section>
+    <section id="page-book-reviews"><h2>book reviews</h2><div class="about"></div><div class="items"></div></section>
+    <section id="page-projects"><h2>projects</h2><div class="about"></div><div class="items"></div></section>
+    <section id="page-articles"><h2>articles</h2><div class="about"></div><div class="items"></div></section>
+    <section id="page-about"><h2>about me</h2><div class="about"></div><div class="items"></div></section>
+    <section id="page-stall"><h2>stall door</h2><div class="about"></div>
+      <div class="stall"><div class="door" id="door" role="img" aria-label="A metal bathroom stall door covered in what visitors have drawn and written this week"><svg viewBox="0 0 1000 1300" aria-hidden="true"><defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4e8e8"/><stop offset=".5" stop-color="#a9b1b3"/><stop offset="1" stop-color="#cfd5d5"/></linearGradient></defs>
+      <g transform="translate(0 130)"><rect x="-6" width="44" height="120" rx="4" fill="url(#steel)" stroke="#0005"/><path d="M0 40H38M0 80H38" stroke="#0004"/><circle cx="24" cy="20" r="6" fill="#8b9396" stroke="#0006"/><path d="M20 20h8" stroke="#0008" stroke-width="1.6"/><circle cx="24" cy="100" r="6" fill="#8b9396" stroke="#0006"/><path d="M21 97l6 6" stroke="#0008" stroke-width="1.6"/></g><g transform="translate(0 1040)"><rect x="-6" width="44" height="120" rx="4" fill="url(#steel)" stroke="#0005"/><path d="M0 40H38M0 80H38" stroke="#0004"/><circle cx="24" cy="20" r="6" fill="#8b9396" stroke="#0006"/><path d="M20 20h8" stroke="#0008" stroke-width="1.6"/><circle cx="24" cy="100" r="6" fill="#8b9396" stroke="#0006"/><path d="M21 97l6 6" stroke="#0008" stroke-width="1.6"/></g>
+      <g transform="translate(880 600)"><rect x="4" y="6" width="122" height="104" rx="9" fill="#0003"/><rect width="126" height="104" rx="8" fill="url(#steel)" stroke="#0006"/><rect x="16" y="16" width="58" height="22" rx="3" fill="#a52a26" stroke="#0006"/><circle cx="84" cy="66" r="22" fill="#c9cfd0" stroke="#0006"/><rect x="42" y="59" width="60" height="14" rx="7" fill="#e9ecec" stroke="#0007"/><circle cx="16" cy="90" r="5" fill="#8b9396" stroke="#0006"/><circle cx="110" cy="16" r="5" fill="#8b9396" stroke="#0006"/></g>
+      <g transform="translate(500 92)"><ellipse cx="5" cy="58" rx="30" ry="14" fill="#0002"/><rect x="-26" y="-34" width="52" height="58" rx="8" fill="url(#steel)" stroke="#0006"/><circle cy="-20" r="5" fill="#8b9396" stroke="#0006"/><path d="M-3 2C-3 44-3 60 18 60S36 48 34 38" fill="none" stroke="#6d7577" stroke-width="15" stroke-linecap="round"/><path d="M-5 2C-5 42-5 57 16 57S33 46 32 38" fill="none" stroke="#dfe4e4" stroke-width="7" stroke-linecap="round"/></g>
+      <g fill="none" stroke="#eef1ea" stroke-width="1.6" opacity=".6"><path d="M610 1130l130-44M622 1142l96-30M180 640q60 30 140 22M770 330l-34 92M250 1190h90"/></g>
+      <g stroke="#3b463f" fill="none" opacity=".28" stroke-linecap="round"><path d="M380 1262q120-26 260 2" stroke-width="9"/><path d="M420 1238q60-16 120-4" stroke-width="5"/></g>
+      <path d="M690 190l92-10 6 58-94 8z" fill="#e9e3cf" opacity=".32"/>
+      <g font-family="'Conor Hand',cursive" font-size="54"><text x="118" y="1010" transform="rotate(-5 118 1010)" fill="#33423a" opacity=".5">conor was here</text><text x="119.6" y="1011.6" transform="rotate(-5 118 1010)" fill="#eef1ea">conor was here</text></g></svg>
+        <canvas id="marks"></canvas><canvas id="live"></canvas></div><div class="floor"></div></div>
+      <div class="kit" id="kit" role="group" aria-label="Things to write with">
+        <button type="button" data-tool="look">look</button><button type="button" data-tool="marker">marker</button><button type="button" data-tool="pen">pen</button>
+        <button type="button" data-tool="key">key</button><button type="button" data-tool="white">white-out</button><button type="button" data-tool="type">type</button>
+        <span class="inks" id="inks"></span><label id="nibbox">size <input type="range" id="nib" min="2" max="26" value="8"></label></div>
+      <p class="wipe">No erasing. The door gets wiped in <span id="left">a few days</span>.</p>
+    </section>
+    <section id="page-read" class="reading"></section>
+  </main>
+</div>
+<dialog id="big" aria-label="Photo"><img alt=""><div><p></p><button type="button" data-go="-1">previous</button><button type="button" data-go="1">next</button><button type="button" data-go="0">close</button></div></dialog>
+
+<script>const CLICK_WAV = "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y/+2/4z/cv9z/3P/e/92/07/Nf9B/0j/VP92/5L/ov+0/8P/w/+y/6r/xf/k/+z/+v8PACAAQABNACEA8v/s/+j/2f/N/77/sv+w/6v/uP/t/xsAJAA5AF8AYQBVAG8AfgBfAEUAQQA4ADgAQQBIAFYATgAqAB8AGgDn/7n/sv+V/2H/Mv8C/+z+Av8M/wT/E/8v/0T/Vv9l/4X/uf/S/9T/+/86AGQAhwCzANYA7AD8AAQBCgEQAQoBAQEDAfcAyACNAFoANAAvADQAEQDk/97/z/+W/2//af9T/zv/Qf9G/zL/K/84/zT/Hf8S/xr/JP8x/0z/b/97/3T/fv+Q/5f/tv/3/yEALAA7AEUAPwBEAFgAZABWADsAOwBbAGYAWwBoAIAAiACGAHkAbAB+AJQAgQBnAGUAZgBjAGwAcABvAHQAZgA4ABwAJwArACIAKgAvABQAAAALACQAOwA4ABAA6//b/9T/x/+f/23/bv+N/4n/gf+T/4//iv++/+3/3f/N/+j/CgAiAC8AMgA+AFYAWwBKAD0ANgBKAIgAsQCeAIgAfgBYADIAKgAZAAIA+//l/8z/yv+5/5X/jP+O/43/rf/X/97/4//7/wYACAAVACoAQgBeAGwAbQB7AJQAmwCJAHYAeQCUAK0AqgCQAG4ASAA3AEAAPQAzAEUAWABOAEIAQQA+ADUAHAADAAMA9//G/6T/mv+T/5H/f/9c/1//ev91/3b/h/9+/4H/nf+h/7b//f8gACAAQQBlAHsArwDhAPAAAQEXASABJQEZAfoA9AD+APQA4QDIAKcAngCrAKcAhwBtAHgAjgB4AEMAIwAKAPD/4//N/6j/m/+N/2H/Wf92/2z/Wf9t/3X/cf+N/6D/iP94/4L/jP+R/5T/lv+b/5//q//J/+D/5f/r//X/CwA9AGQAZgB0AJwAtwDOAPYAFgEiASQBHQEVAQMB3wDdAP8A7QCoAIYAfABeAEoAOwANAOH/0P/H/8f/3v/m/8X/o/+o/7r/uv+z/6f/kP+V/7v/xf+1/77/x/+y/6j/r/+t/6z/rv+t/7D/vP/M/9v/5/8FADoAWwBtAJEAnwCOAJcAsAC4ALMAnwCKAIwAfgBqAH0AegBEAC4AKwALAAIABwDl/+D/DwAiACUAOgA6ADAARABZAFsAUgA5ACgAJQAGANz/0P/M/7r/sf+v/6r/sP/A/8f/yv/a/+X/2v/O/9T/4v/9/xgAFgAdAFIAagBJAEAAXgBnAGAAYwBcAEgALgAMAP3/BgAAAOj/7/8HABUAJQAyACcAJgA1ACQAEwA3AFsAWgBcAFsAUgBiAG4AXgBiAHMAaQBcAE0ALAAcABkABwD9/wMABwACAOT/vP/E/9j/y//J/83/vP/D/9//3v/e/+r/3//b//X/DwAdABUAAQAMABsACgABAAQA8v/m/+7/7v/8/xUAGAANAAoADAAeACsAIgArAEgAUABKAE4ATQBBADMAIQAaABwAGgAaABgACwADAAcABgD6/+v/4f/Z/8f/uf++/7z/qP+j/7j/0v/j//H/AwAWACUANQA0AB8AHwAyAC8AJQAqACYAGQAXAB4AHAAJAPb/+v8EAAEAAgADAPr/BAAaABIACQAYACIAJAAsAC0AIgAXABwAOwBLAC8AEQASACAAKgAjABIAGQAlABIACgAiAC0ALAA7AEEAMAAlAC0ANgAxACEADgAKABsAFwDu/9b/2v/N/8H/x/+5/7X/1//W/7X/vf/M/8D/xP/D/7D/x//p/+D/4/8IABQADAASABsAIgArAC8AMAAvACYAGgAKAP3/+v/8//f/8v/u/+v/9f8EAP//7P/t////BgADAAcADgAXAB4AGgAeADAAKwAWABQADgD6//z/AQDt/9v/1P/E/8H/xP+2/63/qf+S/4f/nv+3/8f/0P/K/8X/yf/P/9n/5//t/+r/6f/1/wAA+P/4/xgAMQAmABcAEAAEAPz/9f/t/+z/6P/j/+v/5//R/9b/7//2//n//f/n/8X/vP/C/7//sf+l/6j/uP/F/8v/2v/r/+j/4f/m/97/zf/H/7X/n/+w/8r/wf+9/8j/xv/R/+v/6//l/+//6P/d/+3/9//o/97/4P/n/+7/8P/w/+z/3//Z/+D/4v/b/9b/0f/R/9n/3P/h/+r/7//1//r/+P///xAAEgADAPz/8//m/+j/8//x/+//+//8/+7/6v/t/+P/1//Z/9T/vf+u/7//3P/e/83/yP/M/8X/wP/G/8z/2P/w//3/9//v/+3/8P/4//3//f/6/wAADgAXAAsA+//3//j/9v/y/+//9f8EAA8ACAACAA4AGQAUABEAEgAOAAoABAD3/+z/6//m/+X/8//9//r//v8GAAcABgAJAAoADQAQAA4ABAD1/+j/6f/s/+b/4//u//n//v8BAA0AIgAtAC0APgBTAEQAIgAWAB0AIAAZAAgAAgAUACQAJgAjABgADAAOAAkAAAAQACsAJwAUAAkACQAVABoADAADAAEA8P/f/9v/1P/F/73/xf/a/+X/3//j//D/8v/w//z/BgABAPf/+/8LAA4ACgAVABwAFwAfACoAIgAeAB0AFgAfADMAMQAlACcAJwAdABUAEwAWABkAEAAEAAEABQAFAAIACgAYABYABgAGABAADQAEAPz/6f/U/8r/xf/C/83/3//i/+H/6v/q/+P/7/////r/+f8FAAkACQAWACIAIQAeACcAOQA+ADIALQA3AEIAQAApABAADwAXABgAGgAXAAsAAAD2/+T/3f/i/+v/9//4//D/+P8KABQAFAALAAEABAAJAAcABwABAPX/9P/1/+z/7f/4//v/+f/7/wUAGgAlABwAEQAQABsAKQAqACUAKQAmABYAEwAdAB0AGQAeACYAIAAOAAgAEAAQAAoADgASAA4ACgAHAAAAAQAMABUAEgAMAAwACgAKABIADwACAAcAEAAKAAwAFAAKAAYAFwAZAA0AFQAfABMAAwACAAIA/P/6/wQAEAATABUAFgAZACAAGgAFAPv/CAAVABEADAAUABoAEwAPABIAEgASABYAGQAaABMABwAQACEAFgABAAAAAAD4////BwACAAMADwASAAoA/v/5///////6//z//v/1//H//P8CAAQACAAKAAEA/f////T/4f/p//3/+f/x/wAACAD8//r/BgAKAA4AGwAWAAYACgAPAP//8//1/+r/3f/e/97/3f/m/+b/3f/f/+L/2//c/+D/2P/V/+P/7f/m/97/4P/l/+P/5P/v//T/6P/f/+L/6P/q//H/+//8//H/7P/w//P/9f/2//b//v8DAPn/7//6/wQAAAD4//n/9//w/+v/8f/1/+r/3v/i/+v/7f/x//n/+v/4//r/9//v/+3/7//x//X/+P/5//n/9v/1/wAABQD///3/AAD9//f/9P/u/+//9P/w//L/AAADAPv/9f/4//z/9f/q/+z/9v/z/+7/8//7/wEABQAAAP3/AAACAAMAAwD+//b/8v/w//H/8//z//b/9//5/wMABgD4//L/9//x/+3/+P/5//X/+//8//j/AAAKAAwAFAAeABoAEQANAAkACQAJAAQACgATAAoABAARABIABQANABoADgAAAAAAAwAEAAUAAQD8//r/+P/5//v/+P/5//z/9//0//r/+//0//L/8P/v//H/8P/t/+r/5v/o//X//v/5//X/+P/8////AAABAP//+P/4//r/+P/3//7/AAD8//r/BgAWABEABQALABEACAAGAA8ADgAJAAoABQD/////AAAAAAIAAAAAAAAA/v/6//z/+P/z//j//f/4//f//P/7//r//P/6//n/+//2//L/+v/+//f/+P/6//T/8//5//j/9P/4//n/+P/4//j//P8AAP3/+f/6//f/+f8AAPz/8//3//7//P8AAAkACAD///3/BAALAAkACAANABMAEgAJAAIAAAD9//v/AAACAAUADQAPAAkACQAOAAkAAQD9//r/+//5//T/+P////n/9P/8/wMAAAD7//3/AAABAAAAAAADAAIA/P/5/wAABAAAAAEACAADAP7/BQANAA0ADgAMAAgACgALAAgACwASABQAFAATAA4ACwALAAsACQAJAAkACAAJAAsADQAOAA4ADAAKAAYAAAADAAkABgAAAAAAAQABAAMABAABAAEABQAEAAUADAANAAYAAgAEAAgADAAOAA0ACgAJAAwADAALAA4AEQAOAAsACAAGAAkACwAJAAcABwAGAAcACAAGAAMAAwAEAAYABQADAAEAAAD+//7//v/9//z/+//9/wAA/f/6//z//f/+/wIAAwD/////AQABAAIAAwABAAQABwABAP7////9//7/BwAJAAIAAgAMAA0ABQAEAAoACQADAAEAAQAAAAAAAwACAAAAAAAEAAcABgAFAAgACgAJAAgABwAIAAgACQALAAoABQAAAAAAAQAAAAAAAQADAAMAAwADAAMAAgABAAAAAAAAAAIABgAIAAYAAgAAAAAA//8AAAQABwAGAAUABgALAAwACQAJAAsACAACAAMABQAFAAYABgABAP//AwAJAAcABAAGAAcABAAAAAAABQAJAAkABwAEAAMAAgADAAUABQADAAQABwAGAAIAAgACAAEAAAD+//z/AAACAP//AQAHAAMA/P/9//7//f///wMAAgABAAMABgAEAAEAAwAHAAcAAwADAAQAAgD/////AAABAAMACAAKAAgABQAEAAEAAAAAAAIABAADAAAAAQAFAAEA/f8AAAEA/v8AAAMAAQABAAMAAgAAAP//+//8/////f/7//3//v/9//7//v8AAAMAAwAAAAAAAQADAAUABgADAAMABgAGAAMAAwAGAAQAAQABAAMAAwAEAAgACAAHAAUAAgAAAP////8AAAEAAQAAAAIAAwADAAMAAwAAAP//AAAAAP//////////AAABAAEAAQACAAMAAQAAAAIABAAEAAQAAwAAAP////8AAAAAAgACAAAA/v///wAAAgADAAIAAgAFAAMA/////wEAAQABAAMAAwADAAQAAwACAAAAAQAEAAQABAAFAAUABAADAAQABAACAAIAAQAAAAEAAQAAAAAA///+////AAAAAP//AQACAAAAAAACAAIAAQACAAEAAQABAAAA/v/+/wAAAAD//wAAAQABAAMABAADAAIAAgABAP////8AAAEAAAD//wAAAAAAAAAAAgACAAAAAQACAAAA//8AAAAAAAAAAAAAAQABAAAAAAAAAAAA/////wAAAAD+//z///8AAP//AAAAAP7/AAABAP///v////3//P/9//z/+v/6//7///////7////////////+//3//v/9//v//P////7//f/+//3//v8AAAAA/v8AAAAA///+//7//v/9//z//P/8//z//P/9///////+//3//v////7//f/+////////////AAAAAAAAAAAAAAAA//8AAAEAAAAAAAAA/v/9////AAD+//3//v/////////+//7/AAD///7//v/+//////////7///8AAAAA///+/////v/9//3//f/9//7//////////v/9///////+////AAD////////+//7//v/+//7///8AAAAAAAABAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAA/////wAA/////wAAAAAAAP///////wAAAAD//////v/+/wAAAAD//wAAAAAAAAAAAAAAAP/////+////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const more = $('more'), menu = $('menu');
+  const pages = ['photos', 'book-reviews', 'projects', 'articles'];
+
+  const setMenu = open => {
+    menu.hidden = !open;
+    more.setAttribute('aria-expanded', open);
+  };
+  more.addEventListener('click', () => setMenu(menu.hidden));
+  $('contact').addEventListener('click', () => setMenu(false));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.more')) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) { setMenu(false); more.focus(); }
+  });
+
+  // Mouse click sound, stored in the page (CLICK_WAV, just above this script)
+  const VOLUME = .45; // 0 is silent, 1 is full
+  let audio, click;
+  try {
+    const bytes = Uint8Array.from(atob(CLICK_WAV), c => c.charCodeAt(0));
+    click = new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes.buffer).catch(() => null);
+  } catch {}
+  const clickSound = async () => {
+    try {
+      audio ??= new AudioContext();
+      if (audio.state !== 'running') await audio.resume();
+      const sound = audio.createBufferSource(), gain = audio.createGain();
+      sound.buffer = await click;
+      gain.gain.value = VOLUME;
+      sound.connect(gain).connect(audio.destination);
+      sound.start();
+    } catch {} // no sound available: carry on silently
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('#more, #contact')) clickSound();
+  });
+
+  // Show the page or entry named in the address, or the opening page
+  let content = null;
+  const show = () => {
+    const name = location.hash.slice(1);
+    let page = pages.includes(name) || ['about', 'stall'].includes(name) ? name : '', entry;
+    if (name.startsWith('read-')) {
+      page = pages.find(p => content?.[p].some(e => 'read-' + e.id === name)) ?? '';
+      entry = page && content[page].find(e => 'read-' + e.id === name);
+      if (page) $('page-read').innerHTML = SITE.read(page, entry) + `<a class="back" href="#${page}">all ${page.replace('-', ' ')}</a>`;
+    }
+    const inside = page || (name.startsWith('read-') && !content);
+    $('view-home').hidden = inside;
+    $('view-inner').hidden = !inside;
+    $('page-read').hidden = !entry;
+    [...pages, 'about', 'stall'].forEach(p => $('page-' + p).hidden = p !== page || !!entry);
+    document.querySelectorAll('.inner nav a').forEach(a => {
+      if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if ($('big').open) $('big').close();
+    setMenu(false);
+  };
+  addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+
+  // PDFs come from another address, so fetch them first to save under their own name
+  document.addEventListener('click', async e => {
+    const a = e.target.closest('a.pdf');
+    if (!a || a.href.startsWith('blob:')) return;
+    e.preventDefault();
+    try {
+      const r = await fetch(a.href);
+      if (!r.ok) throw 0;
+      const url = URL.createObjectURL(new Blob([await r.blob()], {type: 'application/pdf'})), get = document.createElement('a');
+      get.href = url; get.download = a.download; get.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch { location.href = a.href; }
+  });
+
+  // Photo viewer
+  const big = $('big');
+  let at = 0;
+  const open = i => {
+    const all = content.photos, e = all[at = (i + all.length) % all.length];
+    big.querySelector('img').src = SITE.src(e.image);
+    big.querySelector('img').alt = e.caption || '';
+    big.querySelector('p').textContent = [e.caption, SITE.date(e.date)].filter(Boolean).join(' \u00b7 ');
+    if (!big.open) big.showModal();
+  };
+  $('page-photos').addEventListener('click', e => {
+    const b = e.target.closest('[data-photo]');
+    if (b) open(+b.dataset.photo);
+  });
+  big.addEventListener('click', e => {
+    const go = e.target.dataset.go;
+    if (go) +go ? open(at + +go) : big.close();
+  });
+  big.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') open(at - 1);
+    if (e.key === 'ArrowRight') open(at + 1);
+  });
+
+  window.CONTENT = SITE.load(); // stall.js waits for this too
+  window.CONTENT.then(c => {
+    content = c;
+    pages.forEach(p => {
+      $('page-' + p).querySelector('.about').innerHTML = SITE.sticky(p, c.notes[p], SITE.look(c, p));
+      $('page-' + p).querySelector('.items').innerHTML = SITE.list(p, c[p]);
+    });
+    for (const p of ['about', 'stall']) $('page-' + p).querySelector('.about').innerHTML = SITE.sticky(p, c.notes[p], SITE.look(c, p));
+    $('page-about').querySelector('.items').innerHTML = SITE.about(c.about);
+    show();
+  });
+  show();
+}
+</script>
+<script src="stall.js"></script>
+</body>
+</html>

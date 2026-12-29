@@ -1,0 +1,34 @@
+{
+  "notes": {
+    "photos": "recent photos I've taken, newest first",
+    "book-reviews": "Of the books I've read; those that I am comfortable giving opinions on.",
+    "projects": "Things I may or may not still be working on.",
+    "articles": "Articles which I believe are thought provoking.",
+    "stall": "Grab a marker. Say whatever you want. It all gets wiped Sunday night."
+  },
+  "photos": [],
+  "book-reviews": [],
+  "projects": [],
+  "articles": [],
+  "looks": {
+    "photos": {
+      "style": "torn",
+      "color": "clay"
+    },
+    "book-reviews": {
+      "style": "grid",
+      "color": "sand"
+    },
+    "projects": {
+      "style": "curled",
+      "color": "butter"
+    },
+    "articles": {
+      "style": "lifted",
+      "color": "sage"
+    }
+  },
+  "about": {
+    "body": "I'm a fourth year engineering student at Oklahoma State University and a follower of Christ.\n\nI enjoy reading. If I had a favorite vacation spot it'd be the mountains. I like snowboarding, rock climbing, Muay Thai, wrestling, old music and good films."
+  }
+}

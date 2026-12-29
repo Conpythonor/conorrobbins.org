@@ -1,0 +1,83 @@
+@font-face{font-family:'Conor Hand';src:url(conor-hand.woff2) format('woff2');font-display:swap}
+/* Conor's handwriting, in pen or pencil */
+.hand{font-family:'Conor Hand','Segoe Print','Bradley Hand',cursive;font-weight:400;letter-spacing:0;font-feature-settings:'calt'}
+.pen{color:#1c1c28}
+.pencil{color:transparent;background:url(graphite.webp) 0 0/180px;-webkit-background-clip:text;background-clip:text}
+
+/* Content styles, shared by the site and the editor's preview */
+.empty,.facts{color:var(--soft)}
+.facts{margin:0 0 14px;font-size:15px}
+.prose,.project>div{max-width:66ch}
+.prose img,.reading>img{display:block;max-width:100%;max-height:80vh;margin:24px 0}
+.prose h3,.project h3{margin:1.4em 0 .4em;font-size:22px;font-weight:400;line-height:1.25}
+.prose blockquote,.project blockquote{margin:1em 0;padding-left:18px;border-left:2px solid var(--ink)}
+.photos{columns:3 240px;column-gap:14px}
+.photos button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid}
+.photos img{display:block;width:100%}
+.entries{margin:0;padding:0;list-style:none}
+.entries li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 28px;padding:16px 0;border-top:1px solid #11111133}
+.entries a{font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.entries .facts{margin:0}
+.project{display:flex;flex-wrap:wrap;gap:12px 36px;padding:28px 0;border-top:1px solid #11111133}
+.project h3{margin-top:0}
+.project .pic{flex:1 1 280px;max-width:420px}
+.project .pic+div{flex:2 1 320px}
+.project img{display:block;max-width:100%}
+.entries .pdf{font-size:15px}
+.get{margin:0 0 10px;overflow-wrap:anywhere}
+.get .pdf{font-size:19px}
+.get .facts{margin-left:6px;white-space:nowrap}
+
+/* About me */
+.aboutme{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-start}
+.aboutme>img{flex:0 1 320px;width:320px;max-width:100%}
+.aboutme .prose{flex:1 1 320px;font-size:18px;line-height:1.6}
+.aboutme .prose>:first-child{margin-top:0}
+
+/* Sticky note. Basic style ("lifted"): crinkled paper, tape across the top, lower right corner lifting */
+.sticky{position:relative;align-self:start;width:min(290px,100%);margin:44px 0 48px 6px;rotate:-.7deg}
+.sticky .paper{position:relative;min-height:286px;padding:52px 26px 60px;background:
+  linear-gradient(135deg,color-mix(in srgb,var(--d) 55%,transparent),transparent 22%),
+  radial-gradient(150px 190px at calc(100% - 26px) calc(100% - 38px),#ffffffb3,#ffffff66 45%,transparent 72%),
+  linear-gradient(135deg,transparent 45%,color-mix(in srgb,var(--d) 17%,transparent) 66%,transparent 82%),
+  url(paper.webp) 0 0/300px,var(--c);background-blend-mode:normal,normal,normal,multiply,normal;
+  clip-path:polygon(0 5px,34% 2px,100% 0,calc(100% - 0.0px) calc(100% - 86.0px),calc(100% - 1.3px) calc(100% - 75.7px),calc(100% - 2.8px) calc(100% - 65.8px),calc(100% - 4.6px) calc(100% - 56.3px),calc(100% - 6.6px) calc(100% - 47.2px),calc(100% - 8.9px) calc(100% - 38.7px),calc(100% - 11.4px) calc(100% - 30.6px),calc(100% - 14.1px) calc(100% - 23.0px),calc(100% - 17.0px) calc(100% - 16.0px),calc(100% - 20.6px) calc(100% - 13.9px),calc(100% - 24.6px) calc(100% - 12.0px),calc(100% - 29.1px) calc(100% - 10.3px),calc(100% - 33.9px) calc(100% - 8.6px),calc(100% - 39.0px) calc(100% - 7.0px),calc(100% - 44.4px) calc(100% - 5.5px),calc(100% - 50.1px) calc(100% - 3.8px),calc(100% - 56.0px) calc(100% - 2.0px),calc(100% - 70px) calc(100% - 1px),40% 100%,2px calc(100% + 0px))}
+.sticky .sheet{filter:drop-shadow(0 1px 1px #5a470040) drop-shadow(0 5px 7px #5a470038)}
+.sticky p{margin:0;padding:2px 4px;font-size:26px;line-height:1.24;overflow-wrap:anywhere}
+.sticky .under{position:absolute;right:-4px;bottom:0;width:62px;height:90px;overflow:visible}
+.sticky .tape{position:absolute;top:-25px;left:calc(50% - 57px);width:114px;height:65px;background:url(tape.webp) 0 0/100% 100%;filter:drop-shadow(0 1px 1px #5a47002e)}
+
+/* The other note styles. Each takes any color: --c is the paper, --d a deeper shade of it */
+.torn{rotate:1deg}
+.torn .paper{padding:80px 26px 40px;clip-path:polygon(3px 1px,5px 0,calc(100% - 3px) 4px,100% 7px,calc(100% - 5px) calc(100% - 2px),calc(100% - 8px) 100%,2px calc(100% - 3px),0 calc(100% - 6px));background:
+  linear-gradient(180deg,color-mix(in srgb,var(--d) 34%,transparent),color-mix(in srgb,var(--d) 20%,transparent) 65px,#ffffff59 66px,transparent 84px),
+  linear-gradient(90deg,color-mix(in srgb,var(--d) 14%,transparent),transparent 12% 88%,color-mix(in srgb,var(--d) 20%,transparent)),
+  url(fibre.webp) 0 0/420px,var(--c);background-blend-mode:normal,normal,multiply,normal}
+.torn .tape{top:-32px;left:calc(50% - 78px);width:132px;height:66px;rotate:-10deg;background-image:url(tape-torn.webp)}
+
+.grid{rotate:.4deg}
+.grid p{line-height:32.22px}
+.grid .paper{padding:53px 26px 40px;clip-path:polygon(0 7px,5% 4px,14% 2px,38% 1px,60% 3px,100% 6px,calc(100% - 1px) 24px,calc(100% - 5px) 40%,calc(100% - 5px) 72%,100% calc(100% - 4px),64% calc(100% - 3px),36% calc(100% - 1px),4px 100%,5px 70%,4px 34%);background:
+  linear-gradient(100deg,#0000000d,transparent 9%),url(grid.svg) 0 0/290px,color-mix(in srgb,var(--c) 34%,#fffdf8)}
+.grid .sheet{filter:drop-shadow(-4px 3px 4px #4a3f2a4d) drop-shadow(0 1px 1px #4a3f2a33)}
+.grid .tape{top:-15px;left:calc(50% - 56px);width:112px;height:34px;opacity:.86;filter:none;
+  background:linear-gradient(180deg,#ffffff2e,transparent 45%,#0000000f),color-mix(in srgb,var(--d) 78%,#fff);
+  clip-path:polygon(1% 3%,30% 7%,62% 2%,97% 5%,98% 20%,95% 28%,97% 42%,94% 55%,100% 98%,74% 91%,42% 99%,18% 92%,3% 90%,0 70%,2% 58%,0 46%,3% 34%,0 18%)}
+
+.tilted{rotate:3.5deg;margin:26px 0 56px 14px}
+.tilted .paper{padding:66px 26px 34px;clip-path:polygon(0 0,100% 3px,calc(100% - 3px) 100%,3px calc(100% - 3px));background:
+  radial-gradient(120% 34px at 78% 38px,color-mix(in srgb,var(--d) 60%,transparent),transparent),
+  linear-gradient(181deg,var(--d),color-mix(in srgb,var(--d) 55%,transparent) 30px,transparent 74px),
+  linear-gradient(170deg,transparent 30%,#ffffff40 48%,transparent 62%,#ffffff33 88%),
+  linear-gradient(200deg,transparent 40%,color-mix(in srgb,var(--d) 24%,transparent)),var(--c)}
+.tilted .tape{display:none}
+
+.curled{rotate:0deg;width:min(262px,100%);margin:26px 0 58px 10px}
+.curled .paper{min-height:314px;padding:46px 30px 40px 26px;clip-path:polygon(0 0,calc(100% - 92.0px) 0.0px,calc(100% - 79.6px) 0.2px,calc(100% - 68.0px) 0.8px,calc(100% - 57.2px) 1.9px,calc(100% - 47.1px) 3.5px,calc(100% - 37.9px) 5.7px,calc(100% - 29.4px) 8.4px,calc(100% - 21.8px) 11.9px,calc(100% - 15.0px) 16.0px,calc(100% - 12.4px) 24.6px,calc(100% - 9.8px) 34.1px,calc(100% - 7.4px) 44.4px,calc(100% - 5.2px) 55.8px,calc(100% - 3.3px) 68.1px,calc(100% - 1.8px) 81.5px,calc(100% - 0.6px) 96.1px,calc(100% - 0.0px) 112.0px,100% 100%,0 100%);background:
+  radial-gradient(130px 74px at calc(100% - 34px) 36px,color-mix(in srgb,var(--d) 62%,transparent),transparent),
+  linear-gradient(225deg,#ffffff8c 4px,transparent 42px),
+  linear-gradient(180deg,transparent 60%,#ffffff2e 97%,#ffffff70),
+  url(paper.webp) 0 0/170px,color-mix(in srgb,var(--c),var(--d) 16%);background-blend-mode:normal,normal,normal,multiply,normal}
+.curled .sheet{filter:drop-shadow(0 1px 1px #3a301a59)}
+.curled::before{content:"";position:absolute;inset:14px 12px -9px -7px;background:#3a301a80;filter:blur(8px);clip-path:none;transform:skewX(-1deg)}
+.curled .tape{display:none}
