@@ -1,6 +1,6 @@
 {
   "notes": {
-    "photos": "recent photos I've taken, newest first",
+    "photos": "recent photos I've taken, ",
     "book-reviews": "Of the books I've read; those that I am comfortable giving opinions on.",
     "projects": "Things I may or may not still be working on.",
     "articles": "Articles which I believe are thought provoking.",
@@ -29,14 +29,50 @@
   },
   "photos": [
     {
-      "id": "photo",
-      "image": "photos/img-3024-myc7uagcihp.jpg",
+      "id": "photo-10",
+      "image": "photos/img-0037-myc7trs6urc.jpg",
       "caption": "",
       "date": "2026-12-31"
     },
     {
-      "id": "photo-2",
-      "image": "photos/img-3027-myc7uac7qhe.jpg",
+      "id": "photo-11",
+      "image": "photos/img-0035-myc7tq6e8ex.jpg",
+      "caption": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "photo-12",
+      "image": "photos/img-0033-myc7tmt9odw.jpg",
+      "caption": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "photo-9",
+      "image": "photos/img-0029-myc7tvl9s92.jpg",
+      "caption": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "photo-8",
+      "image": "photos/img-0022-myc7tx4meyb.jpg",
+      "caption": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "photo-7",
+      "image": "photos/img-0020-myc7tyfeqd3.jpg",
+      "caption": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "photo-6",
+      "image": "photos/img-0007-myc7u40gnk3.jpg",
+      "caption": "",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "photo-5",
+      "image": "photos/img-0010-myc7u41wayo.jpg",
       "caption": "",
       "date": "2026-12-31"
     },
@@ -53,50 +89,8 @@
       "date": "2026-12-31"
     },
     {
-      "id": "photo-5",
-      "image": "photos/img-0010-myc7u41wayo.jpg",
-      "caption": "",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "photo-6",
-      "image": "photos/img-0007-myc7u40gnk3.jpg",
-      "caption": "",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "photo-7",
-      "image": "photos/img-0020-myc7tyfeqd3.jpg",
-      "caption": "",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "photo-8",
-      "image": "photos/img-0022-myc7tx4meyb.jpg",
-      "caption": "",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "photo-9",
-      "image": "photos/img-0029-myc7tvl9s92.jpg",
-      "caption": "",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "photo-10",
-      "image": "photos/img-0037-myc7trs6urc.jpg",
-      "caption": "",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "photo-11",
-      "image": "photos/img-0035-myc7tq6e8ex.jpg",
-      "caption": "",
-      "date": "2026-12-31"
-    },
-    {
-      "id": "photo-12",
-      "image": "photos/img-0033-myc7tmt9odw.jpg",
+      "id": "photo",
+      "image": "photos/img-3024-myc7uagcihp.jpg",
       "caption": "",
       "date": "2026-12-31"
     }
