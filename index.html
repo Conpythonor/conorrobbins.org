@@ -23,8 +23,8 @@ a:hover,button:hover{text-decoration-thickness:2px}
 @media(max-width:760px){.name .tag.tag{transform-origin:100% 100%}.home .tag{left:auto;right:0;border-radius:3px 3px 0 3px}}
 .typing .more{visibility:hidden;opacity:0}
 .solid .caret::before{animation:none}
-/* Three blinks before the typing, then solid until the animation ends */
-.typing .caret::before{animation-iteration-count:3;animation-duration:.727s}
+/* Two blinks before the typing, then solid until the animation ends */
+.typing .caret::before{animation-iteration-count:2;animation-duration:.727s}
 @media(prefers-reduced-motion:reduce){.caret::before,.copy{animation:none}}
 </style>
 <link rel="preload" href="conor-hand.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,10 +34,12 @@ a:hover,button:hover{text-decoration-thickness:2px}
 <body>
 
 <style>
-.home{min-height:100%;padding:38vh 16px 260px;text-align:center}
-.home h1{margin:0;font-size:clamp(34px,9vw,76px);font-weight:400;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
-.more{position:relative;display:inline-block;margin-top:20px}
-.more button{min-height:44px;padding:0 12px;border:0;background:none;font:inherit;font-size:19px;text-decoration-line:underline;cursor:pointer}
+/* The dot is the exact center of the page. The site name is centered above it, not counting the cursor */
+.home{--size:clamp(34px,9vw,76px);min-height:100%;padding:max(56px,calc(50vh - 1.1*var(--size) - 42px)) 16px 0;padding-top:max(56px,calc(50svh - 1.1*var(--size) - 42px));text-align:center}
+.home h1{margin:0;font-size:var(--size);font-weight:400;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.more{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:44px;margin-top:20px}
+.drop{position:relative;justify-self:end}
+.more button{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:19px;text-decoration-line:underline;cursor:pointer}
 /* "more", the dot and "contact" fade in after the opening */
 .home{--fade:1.125s}
 .more{transition:opacity var(--fade) ease-in-out}
@@ -45,10 +47,10 @@ a:hover,button:hover{text-decoration-thickness:2px}
 .moved #now .caret{visibility:hidden}
 #pen{flex:none;font-size:19px;margin-left:2px}
 @media(prefers-reduced-motion:reduce){.home{--fade:0s}}
-/* "more" stays centered; the dot and "contact" hang off its right side */
-.also{position:absolute;left:calc(100% - 12px);top:0;display:flex;align-items:center;height:44px}
-.also i{flex:none;width:5px;height:5px;margin:3px 13px 0;border-radius:50%;background:var(--ink)}
-.also button{padding:0}
+.also{display:flex;align-items:center;height:44px}
+#dot{width:5px;height:5px;margin:0 13px;border-radius:50%;background:var(--ink)}
+/* Once the dot is deleted, the cursor closes up to "more" */
+.more.bare #dot{visibility:hidden}.more.bare .also{margin-left:-31px}
 /* The hidden copy of the site name holds the space, so nothing below moves when the line changes */
 .name{position:relative;width:max-content;margin:auto}
 .name .hold{visibility:hidden}.name .line{position:absolute;left:0;top:0;transform-origin:0 78%}
@@ -64,19 +66,22 @@ a:hover,button:hover{text-decoration-thickness:2px}
 </style>
 <main class="home" id="view-home">
   <div class="name">
-    <h1 aria-label="conorrobbins.org"><span class="hold" aria-hidden="true">conorrobbins.org<span class="caret"></span></span><span class="line" id="now"><span id="ink"><span id="typed">conorrobbins.org</span><span class="caret"><span class="tag">Conor Robbins</span></span></span></span></h1>
+    <h1 aria-label="conorrobbins.org"><span class="hold" aria-hidden="true">conorrobbins.org</span><span class="line" id="now"><span id="ink"><span id="typed">conorrobbins.org</span><span class="caret"><span class="tag">Conor Robbins</span></span></span></span></h1>
     <button type="button" class="copy" id="copy" aria-label="Copy email address" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V3.5h12.5V16H16M3.5 8H16v12.5H3.5z"/></svg><span role="status"></span></button>
   </div>
   <div class="more">
-    <button id="more" type="button" aria-expanded="false" aria-controls="menu">more</button>
-    <span class="also"><i></i><button id="contact" type="button">contact</button><span class="caret" id="pen" hidden><span class="tag">Conor Robbins</span></span></span>
-    <ul class="menu" id="menu" hidden>
-      <li><a href="#about">about me</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#articles">articles</a></li>
-      <li><a href="#photos">photos</a></li>
-      <li><a href="#book-reviews">book reviews</a></li>
-    </ul>
+    <div class="drop">
+      <button id="more" type="button" aria-expanded="false" aria-controls="menu">more</button>
+      <ul class="menu" id="menu" hidden>
+        <li><a href="#about">about me</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#articles">articles</a></li>
+        <li><a href="#photos">photos</a></li>
+        <li><a href="#book-reviews">book reviews</a></li>
+      </ul>
+    </div>
+    <i id="dot"></i>
+    <span class="also"><button id="contact" type="button">contact</button><span class="caret" id="pen" hidden><span class="tag">Conor Robbins</span></span></span>
   </div>
 </main>
 <script>
@@ -84,9 +89,9 @@ a:hover,button:hover{text-decoration-thickness:2px}
 // Each entry is [milliseconds since the previous key, key]; '<' is backspace.
 // Letters are laid out in their final places first, so only the cursor moves.
 {
-  // Opening: three blinks (2180 ms), "welcome", backspace it, the site name with its typo.
+  // Opening: two blinks (1454 ms), "welcome", backspace it, the site name with its typo.
   // Plays only on someone's first visit, remembered in their browser. A click or key press skips it.
-  const WELCOME = [[2300,'w'],[67,'e'],[183,'l'],[83,'c'],[200,'o'],[67,'m'],[167,'e'],
+  const WELCOME = [[1573,'w'],[67,'e'],[183,'l'],[83,'c'],[200,'o'],[67,'m'],[167,'e'],
     [1000,'<'],[217,'<'],[200,'<'],[150,'<'],[150,'<'],[200,'<'],[300,'<']];
   const TITLE = [[633,'c'],[50,'o'],[183,'n'],[50,'o'],[167,'r'],[500,'r'],[67,'o'],[217,'b'],[67,'b'],[58,'i'],[58,'n'],[167,'s'],
     [417,','],[383,'<'],[117,'.'],[108,'o'],[108,'r'],[150,'g']];
@@ -102,7 +107,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
   const $ = id => document.getElementById(id);
   const home = $('view-home'), typed = $('typed'), ink = $('ink'), copy = $('copy'), name = home.querySelector('.name');
   const heading = home.querySelector('h1'), line = $('now'), caret = ink.querySelector('.caret'), tag = caret.querySelector('.tag');
-  const word = $('contact'), dot = word.previousElementSibling, pen = $('pen');
+  const word = $('contact'), row = home.querySelector('.more'), pen = $('pen');
   const title = typed.textContent, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const onInnerPage = /^#(photos|book-reviews|projects|articles|about|read-.+)$/.test(location.hash);
 
@@ -181,7 +186,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
     if (what === 'title') {
       home.classList.remove('moved');
       pen.hidden = true; pen.getAnimations().forEach(a => a.cancel());
-      word.textContent = 'contact'; word.hidden = dot.hidden = false;
+      word.textContent = 'contact'; word.hidden = false; row.classList.remove('bare');
     } else icon();
     caret.getAnimations({subtree: true}).forEach(a => { if (a.animationName === 'blink') a.currentTime = 0; });
   };
@@ -266,7 +271,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
       if (job !== mine) return;
       const was = pen.getBoundingClientRect();
       if (i < letters) word.textContent = word.textContent.slice(0, -1);
-      else dot.hidden = true;
+      else row.classList.add('bare');
       word.hidden = !word.textContent;
       step(was, 50, 'ease-out');
     }
@@ -356,7 +361,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
   more.addEventListener('click', () => setMenu(menu.hidden));
   $('contact').addEventListener('click', () => setMenu(false));
   document.addEventListener('click', e => {
-    if (!e.target.closest('.more')) setMenu(false);
+    if (!e.target.closest('.drop')) setMenu(false);
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !menu.hidden) { setMenu(false); more.focus(); }
