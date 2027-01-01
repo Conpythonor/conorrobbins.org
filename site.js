@@ -8,6 +8,19 @@
   const root = new URL('.', document.currentScript.src).href;
   const base = owner ? `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/` : root;
   const SECTIONS = ['photos', 'book-reviews', 'projects', 'articles'];
+  // Addresses. The live page has <base href="/"> and uses /photos and /articles/some-title.
+  // Where there is no base (the editor, a preview) the same places are #photos and #read-some-title
+  const PAGES = [...SECTIONS, 'about'], ENTRIES = ['book-reviews', 'articles'];
+  const paths = !!document.querySelector('base');
+  const href = (page, id) => paths ? '/' + [page, id].filter(Boolean).join('/') : '#' + (id ? 'read-' + id : page || 'home');
+  // What an address points to: {page, id}, or null if it is not one of the site's own pages
+  const route = (at = location) => {
+    const hash = at.hash.slice(1), [page, id, ...rest] = at.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+    if (!paths || (!page && /^(read-|home$)/.test(hash)) || (!page && PAGES.includes(hash))) // also understands old # links
+      return hash.startsWith('read-') ? {page: '', id: hash.slice(5)} : {page: PAGES.includes(hash) ? hash : ''};
+    if (!page) return {page: ''};
+    return PAGES.includes(page) && !rest.length && (!id || ENTRIES.includes(page)) ? {page, id} : null;
+  };
   const blank = () => ({notes: {}, looks: {}, about: {}, ...Object.fromEntries(SECTIONS.map(s => [s, []]))});
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
@@ -65,7 +78,7 @@
       ${e.image ? `<div class="pic">${img(e.image, '', find)}</div>` : ''}
       <div><h3>${link(e.link) ? `<a href="${esc(link(e.link))}">${esc(e.title)}</a>` : esc(e.title)}</h3>
       <p class="facts">${facts(s, e)}</p>${text(e.body, find)}</div></article>`).join('');
-    return `<ul class="entries">${items.map(e => `<li><a href="#read-${esc(e.id)}">${esc(e.title)}</a><span class="facts">${[facts(s, e), ...files(e, find, true)].filter(Boolean).join(' &middot; ')}</span></li>`).join('')}</ul>`;
+    return `<ul class="entries">${items.map(e => `<li><a href="${esc(href(s, e.id))}">${esc(e.title)}</a><span class="facts">${[facts(s, e), ...files(e, find, true)].filter(Boolean).join(' &middot; ')}</span></li>`).join('')}</ul>`;
   };
   // Sticky notes: [paper, deeper shade]. Muted so they sit well on the eggwhite page
   const COLORS = {
@@ -98,5 +111,5 @@
     ${files(e, find).map(f => `<p class="get">${f}</p>`).join('')}
     ${e.image ? img(e.image, '', find) : ''}<div class="prose">${text(e.body, find)}</div>`;
 
-  window.SITE = {owner, repo, branch, SECTIONS, PHOTO, FILE, size, blank, load, src, list, read, about, sticky, look, STYLES, COLORS, text, date, esc};
+  window.SITE = {owner, repo, branch, SECTIONS, paths, href, route, PHOTO, FILE, size, blank, load, src, list, read, about, sticky, look, STYLES, COLORS, text, date, esc};
 }

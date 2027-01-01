@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <title>conorrobbins.org</title>
 <meta name="claude:search" content="Personal website for Conor Robbins. The opening page types out welcome, backspaces it, then types, with a small typo fixed along the way, the site name in black on eggwhite with a blinking shared-document cursor and name tag, and a contact link that retypes the name as an email address to copy, and a more link that drops down to an about page, projects, articles, photos and book reviews, with a soft mouse-click sound. Also called a homepage, portfolio or landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -73,11 +74,11 @@ a:hover,button:hover{text-decoration-thickness:2px}
     <div class="drop">
       <button id="more" type="button" aria-expanded="false" aria-controls="menu">more</button>
       <ul class="menu" id="menu" hidden>
-        <li><a href="#about">about me</a></li>
-        <li><a href="#projects">projects</a></li>
-        <li><a href="#articles">articles</a></li>
-        <li><a href="#photos">photos</a></li>
-        <li><a href="#book-reviews">book reviews</a></li>
+        <li><a href="/about">about me</a></li>
+        <li><a href="/projects">projects</a></li>
+        <li><a href="/articles">articles</a></li>
+        <li><a href="/photos">photos</a></li>
+        <li><a href="/book-reviews">book reviews</a></li>
       </ul>
     </div>
     <i id="dot"></i>
@@ -109,7 +110,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
   const heading = home.querySelector('h1'), line = $('now'), caret = ink.querySelector('.caret'), tag = caret.querySelector('.tag');
   const word = $('contact'), row = home.querySelector('.more'), pen = $('pen');
   const title = typed.textContent, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const onInnerPage = /^#(photos|book-reviews|projects|articles|about|read-.+)$/.test(location.hash);
+  const onInnerPage = (at => !!(at?.page || at?.id))(SITE.route());
 
   let job = 0, due = 0, shown = 'title';
   // Wait until a moment on the recording's clock, so small delays never add up
@@ -302,7 +303,7 @@ a:hover,button:hover{text-decoration-thickness:2px}
   });
   addEventListener('resize', () => { if (['email', 'gone'].includes(shown)) { fit(); icon(); } });
   // Going to another page puts the site name back
-  addEventListener('hashchange', () => { if (home.hidden && shown !== 'title') settle('title'); });
+  for (const e of ['hashchange', 'popstate', 'moved']) addEventListener(e, () => { if (home.hidden && shown !== 'title') settle('title'); });
 }
 </script>
 
@@ -326,13 +327,13 @@ a:hover,button:hover{text-decoration-thickness:2px}
 </style>
 <div class="inner" id="view-inner" hidden>
   <header>
-    <a class="site" href="#home">conorrobbins.org<span class="caret"></span></a>
+    <a class="site" href="/">conorrobbins.org<span class="caret"></span></a>
     <nav aria-label="Pages">
-      <a href="#about">about me</a>
-      <a href="#projects">projects</a>
-      <a href="#articles">articles</a>
-      <a href="#photos">photos</a>
-      <a href="#book-reviews">book reviews</a>
+      <a href="/about">about me</a>
+      <a href="/projects">projects</a>
+      <a href="/articles">articles</a>
+      <a href="/photos">photos</a>
+      <a href="/book-reviews">book reviews</a>
     </nav>
   </header>
   <main>
@@ -392,26 +393,42 @@ a:hover,button:hover{text-decoration-thickness:2px}
   // Show the page or entry named in the address, or the opening page
   let content = null;
   const show = () => {
-    const name = location.hash.slice(1);
-    let page = pages.includes(name) || name === 'about' ? name : '', entry;
-    if (name.startsWith('read-')) {
-      page = pages.find(p => content?.[p].some(e => 'read-' + e.id === name)) ?? '';
-      entry = page && content[page].find(e => 'read-' + e.id === name);
-      if (page) $('page-read').innerHTML = SITE.read(page, entry) + `<a class="back" href="#${page}">all ${page.replace('-', ' ')}</a>`;
+    const at = SITE.route() ?? {page: ''}, id = at.id;
+    let page = at.page, entry;
+    if (id && content) {
+      page = pages.find(p => (!page || p === page) && content[p].some(e => e.id === id)) ?? page;
+      entry = page && content[page].find(e => e.id === id);
+      if (entry) $('page-read').innerHTML = SITE.read(page, entry) + `<a class="back" href="${SITE.href(page)}">all ${page.replace('-', ' ')}</a>`;
     }
-    const inside = page || (name.startsWith('read-') && !content);
+    // Tidy the address: old # links, a trailing slash, or an entry that no longer exists
+    if (SITE.paths && (content || !id)) {
+      const tidy = SITE.href(page, entry?.id);
+      if (location.pathname + location.hash !== tidy) history.replaceState(null, '', tidy);
+    }
+    const inside = page || (id && !content);
     $('view-home').hidden = inside;
     $('view-inner').hidden = !inside;
     $('page-read').hidden = !entry;
-    [...pages, 'about'].forEach(p => $('page-' + p).hidden = p !== page || !!entry);
+    [...pages, 'about'].forEach(p => $('page-' + p).hidden = p !== page || !!entry || (!!id && !content));
     document.querySelectorAll('.inner nav a').forEach(a => {
-      if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
+      if (page && a.getAttribute('href') === SITE.href(page)) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     if ($('big').open) $('big').close();
     setMenu(false);
   };
+  if (!SITE.paths) document.querySelectorAll('a[href^="/"]').forEach(a => a.setAttribute('href', SITE.href(a.getAttribute('href').slice(1))));
   addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+  addEventListener('popstate', show);
+  // Move between the site's own pages without reloading
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!SITE.paths || !a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.origin !== location.origin || !SITE.route(a)) return;
+    e.preventDefault();
+    if (a.href !== location.href) history.pushState(null, '', a.href);
+    show(); scrollTo(0, 0);
+    dispatchEvent(new Event('moved'));
+  });
 
   // PDFs come from another address, so fetch them first to save under their own name
   document.addEventListener('click', async e => {

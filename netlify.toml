@@ -7,3 +7,46 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     X-Frame-Options = "DENY"
+
+# Every page is index.html, which shows the one named in the address
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/projects"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/photos"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/articles"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/articles/*"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/book-reviews"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/book-reviews/*"
+  to = "/index.html"
+  status = 200
+  force = true
